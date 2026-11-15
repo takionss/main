@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /templates/
+Disallow: /scripts/
+Disallow: /googlebbec528f0f18b807.html
+Disallow: /naver24523b34116980485b1168b9912cdd33.html
 
 Sitemap: https://smileslife.co.kr/sitemap.xml

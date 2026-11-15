@@ -24,6 +24,22 @@ paginate_path: "/page:num/"
 header_pages:
   - index.html
 
+# 사이트맵 및 빌드 제외 설정 (소유권 인증 파일, 개발 템플릿, 내부 스크립트 등 제외)
+exclude:
+  - googlebbec528f0f18b807.html
+  - naver24523b34116980485b1168b9912cdd33.html
+  - templates
+  - scripts
+  - README.md
+  - tools.csv
+  - tools_en.csv
+  - tools_es.csv
+  - tools_ja.csv
+  - tools_ko.csv
+  - tools_zh-TW.csv
+  - Gemfile
+  - Gemfile.lock
+
 # ----------------------------------------------------------------
 # [추가된 부분] 언어별 사이트 타이틀 및 설명 설정
 # ----------------------------------------------------------------
