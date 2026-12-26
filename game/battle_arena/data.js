@@ -5561,9 +5561,16 @@
       } else if (gameState === 'DEFEAT' || gameState === 'REVIVE_SLOT') {
         // Enforce visibility of player body, head, and equipment during the defeat animation
         myPlayerGroup.visible = true;
-        playerSoldier.headGroup.visible = true;
-        if (playerSoldier.body) playerSoldier.body.visible = true;
-        if (playerSoldier.backpackGroup) playerSoldier.backpackGroup.visible = true;
+        if (playerSoldier.glbInstance && playerSoldier.glbInstance.root) {
+          playerSoldier.glbInstance.root.visible = true;
+          if (playerSoldier.headGroup) playerSoldier.headGroup.visible = false;
+          if (playerSoldier.body) playerSoldier.body.visible = false;
+          if (playerSoldier.backpackGroup) playerSoldier.backpackGroup.visible = false;
+        } else {
+          playerSoldier.headGroup.visible = true;
+          if (playerSoldier.body) playerSoldier.body.visible = true;
+          if (playerSoldier.backpackGroup) playerSoldier.backpackGroup.visible = Boolean(equippedBag);
+        }
         // Reset arms to default shoulder joint coordinates to prevent them from floating away from the torso
         playerSoldier.rightArm.position.set(0.38, 1.25, 0);
         playerSoldier.leftArm.position.set(-0.38, 1.25, 0);
@@ -6059,9 +6066,16 @@
         currentTppY += (targetTppY - currentTppY) * 10 * delta;
         if (isTPP && !isZooming) {
           myPlayerGroup.visible = true;
-          playerSoldier.headGroup.visible = true;
-          playerSoldier.body.visible = true;
-          if (playerSoldier.backpackGroup) playerSoldier.backpackGroup.visible = true;
+          if (playerSoldier.glbInstance && playerSoldier.glbInstance.root) {
+            playerSoldier.glbInstance.root.visible = true;
+            if (playerSoldier.headGroup) playerSoldier.headGroup.visible = false;
+            if (playerSoldier.body) playerSoldier.body.visible = false;
+            if (playerSoldier.backpackGroup) playerSoldier.backpackGroup.visible = false;
+          } else {
+            playerSoldier.headGroup.visible = true;
+            playerSoldier.body.visible = true;
+            if (playerSoldier.backpackGroup) playerSoldier.backpackGroup.visible = Boolean(equippedBag);
+          }
           myPlayerGroup.position.copy(playerPos);
           myPlayerGroup.position.y += getSlopeLift(playerPos.x, playerPos.z);
           myPlayerGroup.rotation.y = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ').y;
