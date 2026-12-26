@@ -1,6 +1,6 @@
 // GLB/GLTF 3D Model Loader for Battle Arena
-// Supports rigged character models with AnimationMixer and graceful fallback
-// to the procedural PBR soldier when no external .glb asset is present.
+// Supports rigged character models with AnimationMixer, tier-based styling,
+// right-hand weapon attachment, and graceful fallback to procedural PBR soldiers.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
@@ -11,8 +11,16 @@ const loader = new GLTFLoader();
 let cachedSoldierAsset = null;
 let loadPromise = null;
 
+// Tier-based visual differentiation for AI enemies
+const TIER_STYLES = {
+  player: null,
+  Noob:   { color: 0xc9b993, emissive: 0x000000, emissiveIntensity: 0.0, scaleMult: 0.98 },
+  Pro:    { color: 0x5d6e7a, emissive: 0x081018, emissiveIntensity: 0.25, scaleMult: 1.01 },
+  Hacker: { color: 0xff2b2b, emissive: 0x660606, emissiveIntensity: 0.85, metalness: 0.72, roughness: 0.28, scaleMult: 1.06 },
+};
+
 /**
- * Loads and caches a GLB soldier model.
+ * Loads and caches a GLB soldier model (raw unscaled scene + animations).
  * Resolves to { scene, animations } or null if unavailable.
  */
 export function loadSoldierGLB(url = DEFAULT_SOLDIER_GLB) {
@@ -24,7 +32,6 @@ export function loadSoldierGLB(url = DEFAULT_SOLDIER_GLB) {
       url,
       (gltf) => {
         const root = gltf.scene;
-        // Normalize shadows and PBR material response
         root.traverse((child) => {
           if (child.isMesh) {
             child.castShadow = true;
@@ -34,14 +41,6 @@ export function loadSoldierGLB(url = DEFAULT_SOLDIER_GLB) {
             }
           }
         });
-        // Auto-scale to ~1.75m human height
-        const box = new THREE.Box3().setFromObject(root);
-        const height = box.max.y - box.min.y;
-        if (height > 0.01) {
-          const scale = 1.75 / height;
-          root.scale.setScalar(scale);
-          root.position.y = -box.min.y * scale;
-        }
         cachedSoldierAsset = {
           scene: root,
           animations: gltf.animations || [],
@@ -50,7 +49,7 @@ export function loadSoldierGLB(url = DEFAULT_SOLDIER_GLB) {
       },
       undefined,
       () => {
-        // Silently fall back to procedural PBR soldier if .glb is not yet uploaded
+        // Silently fall back to procedural PBR soldier if .glb is not available
         loadPromise = null;
         resolve(null);
       }
@@ -61,13 +60,53 @@ export function loadSoldierGLB(url = DEFAULT_SOLDIER_GLB) {
 }
 
 /**
- * Clones a loaded GLB soldier asset with its own AnimationMixer and
- * automatically detects idle / walk / run / aim clips by name.
+ * Clones a loaded GLB soldier asset with its own AnimationMixer,
+ * normalized height (~1.62m), optional tier styling, and right-hand weapon attachment.
  */
-export function instantiateSoldierGLB(asset) {
+export function instantiateSoldierGLB(asset, options = {}) {
   if (!asset || !asset.scene) return null;
 
+  const { tier = 'player', targetHeight = 1.62 } = options;
+  const style = TIER_STYLES[tier] || null;
+
   const clone = SkeletonUtils.clone(asset.scene);
+
+  // Apply tier-specific cloned material tint so enemies are visually distinct
+  if (style) {
+    clone.traverse((child) => {
+      if (child.isMesh && child.material) {
+        const mat = child.material.clone();
+        if (mat.color) mat.color.multiply(new THREE.Color(style.color));
+        if (mat.emissive && style.emissive) {
+          mat.emissive.setHex(style.emissive);
+          mat.emissiveIntensity = style.emissiveIntensity;
+        }
+        if (style.metalness !== undefined && 'metalness' in mat) mat.metalness = style.metalness;
+        if (style.roughness !== undefined && 'roughness' in mat) mat.roughness = style.roughness;
+        child.material = mat;
+      }
+    });
+  }
+
+  // Wrap in a group for reliable scaling on SkinnedMesh rigs
+  const wrapper = new THREE.Group();
+  wrapper.add(clone);
+  clone.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(clone);
+  const size = new THREE.Vector3();
+  box.getSize(size);
+  const measuredHeight = size.y;
+  const scaleMult = style ? (style.scaleMult || 1.0) : 1.0;
+
+  if (measuredHeight > 0.01 && isFinite(measuredHeight)) {
+    const s = (targetHeight / measuredHeight) * scaleMult;
+    clone.scale.setScalar(s);
+    clone.position.y = -box.min.y * s;
+  } else {
+    // Safe fallback scale if SkinnedMesh bounds are invalid
+    clone.scale.setScalar(0.95 * scaleMult);
+  }
+
   const mixer = new THREE.AnimationMixer(clone);
   const actions = {};
 
@@ -85,12 +124,11 @@ export function instantiateSoldierGLB(asset) {
     }
   }
 
-  // Fallback to first available clip as idle
   if (!actions.idle && asset.animations.length > 0) {
     actions.idle = mixer.clipAction(asset.animations[0]);
   }
 
-  // Locate right-hand bone for weapon attachment (supports Mixamo / standard rigs)
+  // Locate right-hand bone for weapon attachment
   let rightHandBone = null;
   clone.traverse((obj) => {
     if (!rightHandBone && obj.isBone) {
@@ -126,7 +164,6 @@ export function instantiateSoldierGLB(asset) {
   function attachWeapon(weaponContainer) {
     if (!rightHandBone || !weaponContainer) return false;
     rightHandBone.add(weaponContainer);
-    // Align weapon forward relative to Mixamo RightHand bone local space
     weaponContainer.position.set(0.02, 0.08, 0.02);
     weaponContainer.rotation.set(-Math.PI / 2, 0, 0);
     return true;
@@ -134,5 +171,5 @@ export function instantiateSoldierGLB(asset) {
 
   if (actions.idle) play('idle', 0);
 
-  return { root: clone, mixer, actions, play, updateMotion, rightHandBone, attachWeapon, get activeName() { return activeName; } };
+  return { root: wrapper, mixer, actions, play, updateMotion, rightHandBone, attachWeapon, get activeName() { return activeName; } };
 }

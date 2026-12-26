@@ -2933,25 +2933,30 @@
     parachute.position.set(0, 5.5, 0);
     myPlayerGroup.add(parachute);
 
-    // Reusable GLB rigged soldier upgrade (supports player & AI enemies + right-hand weapon attachment)
-    async function applyGLBToSoldier(soldier, url) {
+    // Reusable GLB rigged soldier upgrade (supports player & AI enemies + tier styling + right-hand weapon attachment)
+    async function applyGLBToSoldier(soldier, url, tier = 'player') {
       if (!soldier || !soldier.group) return false;
       const asset = await loadSoldierGLB(url);
       if (!asset) return false;
-      const inst = instantiateSoldierGLB(asset);
+      const inst = instantiateSoldierGLB(asset, { tier });
       if (!inst) return false;
       if (soldier.glbInstance && soldier.glbInstance.root) {
         soldier.group.remove(soldier.glbInstance.root);
       }
-      if (soldier.body) soldier.body.visible = false;
-      if (soldier.head) soldier.head.visible = false;
-      if (soldier.leftArm) soldier.leftArm.visible = false;
-      if (soldier.rightArm) soldier.rightArm.visible = false;
-      if (soldier.leftLeg) soldier.leftLeg.visible = false;
-      if (soldier.rightLeg) soldier.rightLeg.visible = false;
-      if (soldier.leftJoint) soldier.leftJoint.visible = false;
-      if (soldier.rightJoint) soldier.rightJoint.visible = false;
-      if (soldier.neck) soldier.neck.visible = false;
+      [
+        soldier.body,
+        soldier.headGroup,
+        soldier.helmetGroup,
+        soldier.parachuteBag,
+        soldier.backpackGroup,
+        soldier.leftArm,
+        soldier.rightArm,
+        soldier.leftLeg,
+        soldier.rightLeg,
+        soldier.leftJoint,
+        soldier.rightJoint,
+        soldier.neck,
+      ].forEach((part) => { if (part) part.visible = false; });
       soldier.group.add(inst.root);
       if (soldier.weaponContainer) {
         inst.attachWeapon(soldier.weaponContainer);
@@ -2959,7 +2964,7 @@
       soldier.glbInstance = inst;
       return true;
     }
-    window.BATTLE_ARENA_LOAD_SOLDIER_MODEL = (url) => applyGLBToSoldier(playerSoldier, url);
+    window.BATTLE_ARENA_LOAD_SOLDIER_MODEL = (url) => applyGLBToSoldier(playerSoldier, url, 'player');
     window.BATTLE_ARENA_LOAD_SOLDIER_MODEL();
     const actionBtn = document.getElementById('action-btn');
     const noticeBox = document.getElementById('notice-box');
@@ -4248,7 +4253,6 @@
     const activeSmokeClouds = [];
     for(let i=1; i<50; i++) { 
       const soldier = createSoldierModel(0x4a5a4a, 0xffd0b0);
-      applyGLBToSoldier(soldier);
       const group = soldier.group;
       const eParachute = parachute.clone(); eParachute.visible = false; 
       eParachute.position.set(0, 5.5, 0); // 10.0에서 5.5로 줄임
@@ -4302,6 +4306,7 @@
       }
       if (selectedHelmet) soldier.updateHelmetVisual(selectedHelmet);
       soldier.parachuteBag.visible = true;
+      applyGLBToSoldier(soldier, undefined, tier);
       const eid = 'AI_' + i;
       const hpUI = createEnemyHpBar(eid);
       updateVisualEquip(soldier, WEAPONS.PUNCH, SCOPES.NONE);
