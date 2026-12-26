@@ -409,8 +409,38 @@
       box-shadow: 0 0 15px rgba(255, 235, 59, 0.4);
     "></div>
     <div style="margin-top: 24px; font-size: 20px; font-weight: bold; letter-spacing: 2px; color: #ffeb3b; text-shadow: 0 0 8px rgba(255,235,59,0.5);">BATTLE ARENA</div>
-    <div id="loading-text" style="margin-top: 10px; font-size: 14px; color: #aaa;">전장을 불러오는 중...</div>
+    <div id="loading-text" style="margin-top: 10px; font-size: 14px; color: #ddd; font-weight: bold;">전장을 불러오는 중...</div>
+    <div id="loading-detail" style="margin-top: 6px; font-size: 12px; color: #90a4ae;">모듈 초기화 중...</div>
+    <div style="width: 240px; height: 6px; background: rgba(255,255,255,0.12); border-radius: 3px; margin-top: 14px; overflow: hidden;">
+      <div id="loading-bar" style="width: 5%; height: 100%; background: linear-gradient(90deg, #ffeb3b, #4caf50); transition: width 0.25s ease;"></div>
+    </div>
+    <div id="loading-error" style="display: none; margin-top: 16px; max-width: 88vw; padding: 10px 14px; background: rgba(180,20,20,0.9); border: 1px solid #ff5555; border-radius: 8px; font-size: 12px; color: #fff; text-align: left; word-break: break-all; line-height: 1.4;"></div>
   </div>
+  <script>
+    window.setLoadingStatus = function(msg, pct) {
+      var d = document.getElementById('loading-detail');
+      var b = document.getElementById('loading-bar');
+      if (d && msg) d.textContent = msg;
+      if (b && typeof pct === 'number') b.style.width = Math.max(5, Math.min(100, pct)) + '%';
+    };
+    window._showLoadingError = function(text) {
+      var el = document.getElementById('loading-error');
+      var t = document.getElementById('loading-text');
+      if (t) t.textContent = '로딩 중 오류가 발생했습니다';
+      if (el) {
+        el.style.display = 'block';
+        el.textContent = text;
+      }
+    };
+    window.addEventListener('error', function(e) {
+      var src = (e.filename ? e.filename.split('/').pop() : 'script') + ':' + (e.lineno || '?');
+      window._showLoadingError('[오류] ' + (e.message || 'Unknown error') + ' (' + src + ')');
+    });
+    window.addEventListener('unhandledrejection', function(e) {
+      var reason = e.reason ? (e.reason.message || String(e.reason)) : 'Promise rejected';
+      window._showLoadingError('[비동기 오류] ' + reason);
+    });
+  </script>
   <div id="portrait-warning">
     <div style="font-size: 50px; margin-bottom: 20px;">🔄</div>
     <div>가로 화면으로 회전해 주세요</div>

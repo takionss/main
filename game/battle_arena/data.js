@@ -989,6 +989,7 @@
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18; // 맑은 야외 전장 채광 최적화
     document.body.appendChild(renderer.domElement);
+    if (window.setLoadingStatus) window.setLoadingStatus('야외 환경 반사(IBL) 및 조명 초기화 중...', 20);
     scene.environment = createOutdoorIBL(renderer);
     if ('environmentIntensity' in scene) scene.environmentIntensity = 0.85;
 
@@ -2943,6 +2944,7 @@
     parachute.visible = false; 
     let isTPP = true; 
     const playerPos = new THREE.Vector3(0, 1.8, 0); // 로비 중앙 위치
+    if (window.setLoadingStatus) window.setLoadingStatus('플레이어 캐릭터 및 장비 생성 중...', 60);
     const playerSoldier = createSoldierModel(0x3d5c3d, 0xffccaa);
     const myPlayerGroup = playerSoldier.group;
     scene.add(myPlayerGroup); myPlayerGroup.visible = true; // 로비 3D 화면을 위해 보이도록 설정
@@ -4282,6 +4284,7 @@
     }
     const activeThrowables = [];
     const activeSmokeClouds = [];
+    if (window.setLoadingStatus) window.setLoadingStatus('AI 적군 49명 및 티어 장비 배치 중...', 80);
     for(let i=1; i<50; i++) { 
       const soldier = createSoldierModel(0x4a5a4a, 0xffd0b0);
       const group = soldier.group;
