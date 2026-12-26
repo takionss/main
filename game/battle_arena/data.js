@@ -3044,18 +3044,38 @@
     }
     function updateSkydivePose(soldier, fwd, rgt, isParachuting) {
       if (soldier.glbInstance && soldier.glbInstance.root) {
+        const glb = soldier.glbInstance;
         const now = performance.now();
         const dt = soldier._lastGlbTime ? Math.min(0.05, (now - soldier._lastGlbTime) / 1000) : 0.016;
         soldier._lastGlbTime = now;
-        const flutter = Math.sin(clock.getElapsedTime() * 14.0) * 0.04;
+        const flutter = Math.sin(clock.getElapsedTime() * 14.0) * 0.035;
+        // Never play walking animation in mid-air
+        glb.play('idle', 0.15);
+        glb.mixer.update(dt);
+
         if (isParachuting) {
-          soldier.glbInstance.root.rotation.set(fwd * 0.18 + flutter * 0.5, 0, -rgt * 0.22);
-          soldier.glbInstance.play('idle', 0.2);
+          // Upright hanging from parachute with legs pointing down
+          glb.root.rotation.set(fwd * 0.14 + flutter * 0.4, 0, -rgt * 0.22);
+          // Raise arms to hold parachute risers and pull left/right when steering
+          if (glb.leftArmBone) {
+            const pullL = rgt < -0.15 ? 0.55 : 0;
+            glb.leftArmBone.rotation.set(-0.2 + pullL, 0.25, -1.25 + pullL * 0.7);
+          }
+          if (glb.rightArmBone) {
+            const pullR = rgt > 0.15 ? 0.55 : 0;
+            glb.rightArmBone.rotation.set(-0.2 + pullR, -0.25, 1.25 - pullR * 0.7);
+          }
         } else {
-          soldier.glbInstance.root.rotation.set(Math.PI * 0.42 + fwd * 0.15 + flutter, 0, -rgt * 0.35);
-          soldier.glbInstance.play('walk', 0.2);
+          // Belly-down horizontal freefall skydiving pose
+          glb.root.rotation.set(Math.PI * 0.48 + fwd * 0.14 + flutter, 0, -rgt * 0.35);
+          // Spread arms out wide and tilt them with steering input
+          if (glb.leftArmBone) {
+            glb.leftArmBone.rotation.set(0.35 + fwd * 0.25 - flutter, 0.15, -0.85 + rgt * 0.35);
+          }
+          if (glb.rightArmBone) {
+            glb.rightArmBone.rotation.set(0.35 + fwd * 0.25 + flutter, -0.15, 0.85 + rgt * 0.35);
+          }
         }
-        soldier.glbInstance.mixer.update(dt);
         return;
       }
       let lArmX, lArmY, lArmZ;

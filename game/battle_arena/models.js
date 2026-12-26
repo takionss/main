@@ -128,14 +128,19 @@ export function instantiateSoldierGLB(asset, options = {}) {
     actions.idle = mixer.clipAction(asset.animations[0]);
   }
 
-  // Locate right-hand bone for weapon attachment
+  // Locate hand and upper arm bones for weapon attachment & skydiving steering
   let rightHandBone = null;
+  let leftArmBone = null;
+  let rightArmBone = null;
   clone.traverse((obj) => {
-    if (!rightHandBone && obj.isBone) {
-      const bn = obj.name.toLowerCase();
-      if (bn.includes('righthand') || bn.includes('hand_r') || bn.includes('r_hand')) {
-        rightHandBone = obj;
-      }
+    if (!obj.isBone) return;
+    const bn = obj.name.toLowerCase();
+    if (!rightHandBone && (bn.includes('righthand') || bn.includes('hand_r') || bn.includes('r_hand'))) {
+      rightHandBone = obj;
+    } else if (!leftArmBone && (bn.includes('leftarm') || bn.includes('upperarm_l') || bn.includes('l_upperarm'))) {
+      leftArmBone = obj;
+    } else if (!rightArmBone && (bn.includes('rightarm') || bn.includes('upperarm_r') || bn.includes('r_upperarm'))) {
+      rightArmBone = obj;
     }
   });
 
@@ -171,7 +176,7 @@ export function instantiateSoldierGLB(asset, options = {}) {
 
   if (actions.idle) play('idle', 0);
 
-  return { root: wrapper, mixer, actions, play, updateMotion, rightHandBone, attachWeapon, get activeName() { return activeName; } };
+  return { root: wrapper, mixer, actions, play, updateMotion, rightHandBone, leftArmBone, rightArmBone, attachWeapon, get activeName() { return activeName; } };
 }
 
 // Per-weapon and throwable/ammo GLB configuration
