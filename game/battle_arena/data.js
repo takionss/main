@@ -1,4 +1,5 @@
     import * as THREE from 'three';
+    import { createOutdoorIBL, getSharedPBR, getCamoPBR } from './textures.js';
     let isChambering = false;
     let matchDifficulty = 'Normal';
     let diffIntervalMult = 1.0;
@@ -987,6 +988,8 @@
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18; // 맑은 야외 전장 채광 최적화
     document.body.appendChild(renderer.domElement);
+    scene.environment = createOutdoorIBL(renderer);
+    if ('environmentIntensity' in scene) scene.environmentIntensity = 0.85;
 
     scene.add(new THREE.AmbientLight(0xd9e7f4, 0.70)); // 대기 하늘 산란광
     const hemiLight = new THREE.HemisphereLight(0xfff5e3, 0x485834, 0.78); // 상공 웜 골든선 + 지면 카키 올리브 반사광
@@ -1876,13 +1879,16 @@
       const group = new THREE.Group();
       group.rotation.order = 'YXZ'; // YXZ 순서로 회전하여 낙하시 옆구리가 아닌 배가 바닥을 향하도록 설정
       
-      // PUBG 밀리터리 군복 질감 (카키/올리브 컴뱃셔츠 & 전투복 카고 팬츠)
-      const camoMat = new THREE.MeshStandardMaterial({ color: camoColorHex, roughness: 0.82, metalness: 0.05 });
-      const skinMat = new THREE.MeshStandardMaterial({ color: skinColorHex, roughness: 0.75 });
-      const helmetMat = new THREE.MeshStandardMaterial({ color: 0x2e382b, roughness: 0.45, metalness: 0.55 }); // 강철 철모 재질
-      const bootMat = new THREE.MeshStandardMaterial({ color: 0x181818, roughness: 0.85 }); // 전술 부츠
-      const pantsMat = new THREE.MeshStandardMaterial({ color: 0x2d3b2a, roughness: 0.85 }); // 카키 그린 카고바지
-      const strapMat = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.9 }); // 전술 웨빙 스트랩
+      // PUBG 밀리터리 군복 질감 (PBR 위장복 텍스처 + 범프 + 거칠기맵)
+      const camoTex = getCamoPBR(camoColorHex);
+      const pantsTex = getCamoPBR(0x2d3b2a);
+      const pbrLib = getSharedPBR();
+      const camoMat = new THREE.MeshStandardMaterial({ map: camoTex.map, bumpMap: camoTex.bumpMap, bumpScale: 0.015, roughnessMap: camoTex.roughnessMap, roughness: 0.92, metalness: 0.04 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: skinColorHex, roughness: 0.68, metalness: 0.02 });
+      const helmetMat = new THREE.MeshStandardMaterial({ color: 0x2e382b, bumpMap: pbrLib.gunmetal.bumpMap, bumpScale: 0.012, roughnessMap: pbrLib.gunmetal.roughnessMap, roughness: 0.52, metalness: 0.62 }); // 강철 철모 재질
+      const bootMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, bumpMap: pbrLib.gunmetal.bumpMap, bumpScale: 0.01, roughness: 0.78, metalness: 0.08 }); // 전술 부츠
+      const pantsMat = new THREE.MeshStandardMaterial({ map: pantsTex.map, bumpMap: pantsTex.bumpMap, bumpScale: 0.015, roughnessMap: pantsTex.roughnessMap, roughness: 0.93, metalness: 0.03 }); // 카키 그린 카고바지
+      const strapMat = new THREE.MeshStandardMaterial({ color: 0x161616, bumpMap: camoTex.bumpMap, bumpScale: 0.012, roughness: 0.88, metalness: 0.05 }); // 전술 웨빙 스트랩
 
       // 몸통 세분화 그룹 (체격 좋은 밀리터리 상체 + 플레이트 캐리어 + 허리 듀티벨트)
       const body = new THREE.Group();
@@ -2374,11 +2380,12 @@
     }
     function createWeaponMesh(weapon, scope) {
       const weaponGroup = new THREE.Group();
-      const metalMat = new THREE.MeshStandardMaterial({ color: 0x222222, metalness: 0.8, roughness: 0.2 });
-      const woodMat = new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.7 });
-      const plasticMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.6 });
-      const scopeMat = new THREE.MeshStandardMaterial({ color: 0x1e3f20, roughness: 0.5 });
-      const lensMat = new THREE.MeshBasicMaterial({ color: 0x00ffff });
+      const wPbr = getSharedPBR();
+      const metalMat = new THREE.MeshStandardMaterial({ map: wPbr.gunmetal.map, bumpMap: wPbr.gunmetal.bumpMap, bumpScale: 0.012, roughnessMap: wPbr.gunmetal.roughnessMap, metalness: 0.88, roughness: 0.42 });
+      const woodMat = new THREE.MeshStandardMaterial({ map: wPbr.wood.map, bumpMap: wPbr.wood.bumpMap, bumpScale: 0.018, roughness: 0.72, metalness: 0.04 });
+      const plasticMat = new THREE.MeshStandardMaterial({ color: 0x16181a, bumpMap: wPbr.gunmetal.bumpMap, bumpScale: 0.008, roughness: 0.58, metalness: 0.12 });
+      const scopeMat = new THREE.MeshStandardMaterial({ color: 0x1e2c20, bumpMap: wPbr.gunmetal.bumpMap, bumpScale: 0.008, metalness: 0.65, roughness: 0.38 });
+      const lensMat = new THREE.MeshStandardMaterial({ color: 0x18e0ff, emissive: 0x004466, emissiveIntensity: 0.5, metalness: 0.95, roughness: 0.08 });
       if (weapon.name === '맨주먹' || weapon.name === '주먹') {
         return null;
       }
