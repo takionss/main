@@ -5067,7 +5067,6 @@
       document.getElementById('match-info').style.display = 'block';
     };
     startBtn.addEventListener('click', handleStartMatch);
-    startBtn.addEventListener('touchstart', handleStartMatch);
     if (isTouchDevice) {
       const joyContainer = document.getElementById('joystick-container'); const joyStick = document.getElementById('joystick-stick');
       let joyId = null, startX=0, startY=0;
