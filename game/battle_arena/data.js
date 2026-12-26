@@ -1,5 +1,6 @@
     import * as THREE from 'three';
     import { createOutdoorIBL, getSharedPBR, getCamoPBR } from './textures.js';
+    import { loadSoldierGLB, instantiateSoldierGLB } from './models.js';
     let isChambering = false;
     let matchDifficulty = 'Normal';
     let diffIntervalMult = 1.0;
@@ -2372,6 +2373,13 @@
       };
     }
     function updateSoldierJoints(soldier) {
+      if (soldier.glbInstance && soldier.glbInstance.mixer) {
+        const now = performance.now();
+        const dt = soldier._lastGlbTime ? Math.min(0.05, (now - soldier._lastGlbTime) / 1000) : 0.016;
+        soldier._lastGlbTime = now;
+        soldier.glbInstance.mixer.update(dt);
+        return;
+      }
       const t = performance.now() * 0.0022;
       const breath = Math.sin(t + (soldier.group ? soldier.group.id : 0) * 1.37);
       if (soldier.body) {
@@ -2912,6 +2920,30 @@
     scene.add(myPlayerGroup); myPlayerGroup.visible = true; // 로비 3D 화면을 위해 보이도록 설정
     parachute.position.set(0, 5.5, 0);
     myPlayerGroup.add(parachute);
+
+    // Optional real-time GLB rigged soldier model upgrade (falls back cleanly if absent)
+    window.BATTLE_ARENA_LOAD_SOLDIER_MODEL = async (url) => {
+      const asset = await loadSoldierGLB(url);
+      if (!asset) return false;
+      const inst = instantiateSoldierGLB(asset);
+      if (!inst) return false;
+      if (playerSoldier.glbInstance && playerSoldier.glbInstance.root) {
+        myPlayerGroup.remove(playerSoldier.glbInstance.root);
+      }
+      if (playerSoldier.body) playerSoldier.body.visible = false;
+      if (playerSoldier.head) playerSoldier.head.visible = false;
+      if (playerSoldier.leftArm) playerSoldier.leftArm.visible = false;
+      if (playerSoldier.rightArm) playerSoldier.rightArm.visible = false;
+      if (playerSoldier.leftLeg) playerSoldier.leftLeg.visible = false;
+      if (playerSoldier.rightLeg) playerSoldier.rightLeg.visible = false;
+      if (playerSoldier.leftJoint) playerSoldier.leftJoint.visible = false;
+      if (playerSoldier.rightJoint) playerSoldier.rightJoint.visible = false;
+      if (playerSoldier.neck) playerSoldier.neck.visible = false;
+      myPlayerGroup.add(inst.root);
+      playerSoldier.glbInstance = inst;
+      return true;
+    };
+    window.BATTLE_ARENA_LOAD_SOLDIER_MODEL();
     const actionBtn = document.getElementById('action-btn');
     const noticeBox = document.getElementById('notice-box');
     function showNotice(msg, time = 2500) { noticeBox.innerText = msg; noticeBox.style.display = 'block'; setTimeout(() => { noticeBox.style.display = 'none'; }, time); }
