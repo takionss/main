@@ -2377,7 +2377,19 @@
         const now = performance.now();
         const dt = soldier._lastGlbTime ? Math.min(0.05, (now - soldier._lastGlbTime) / 1000) : 0.016;
         soldier._lastGlbTime = now;
-        soldier.glbInstance.mixer.update(dt);
+        let speed = 0;
+        if (soldier.group) {
+          const px = soldier.group.position.x;
+          const pz = soldier.group.position.z;
+          if (soldier._lastGlbX !== undefined && dt > 0.001) {
+            const dx = px - soldier._lastGlbX;
+            const dz = pz - soldier._lastGlbZ;
+            speed = Math.hypot(dx, dz) / dt;
+          }
+          soldier._lastGlbX = px;
+          soldier._lastGlbZ = pz;
+        }
+        soldier.glbInstance.updateMotion(speed, dt);
         return;
       }
       const t = performance.now() * 0.0022;
@@ -2921,28 +2933,33 @@
     parachute.position.set(0, 5.5, 0);
     myPlayerGroup.add(parachute);
 
-    // Optional real-time GLB rigged soldier model upgrade (falls back cleanly if absent)
-    window.BATTLE_ARENA_LOAD_SOLDIER_MODEL = async (url) => {
+    // Reusable GLB rigged soldier upgrade (supports player & AI enemies + right-hand weapon attachment)
+    async function applyGLBToSoldier(soldier, url) {
+      if (!soldier || !soldier.group) return false;
       const asset = await loadSoldierGLB(url);
       if (!asset) return false;
       const inst = instantiateSoldierGLB(asset);
       if (!inst) return false;
-      if (playerSoldier.glbInstance && playerSoldier.glbInstance.root) {
-        myPlayerGroup.remove(playerSoldier.glbInstance.root);
+      if (soldier.glbInstance && soldier.glbInstance.root) {
+        soldier.group.remove(soldier.glbInstance.root);
       }
-      if (playerSoldier.body) playerSoldier.body.visible = false;
-      if (playerSoldier.head) playerSoldier.head.visible = false;
-      if (playerSoldier.leftArm) playerSoldier.leftArm.visible = false;
-      if (playerSoldier.rightArm) playerSoldier.rightArm.visible = false;
-      if (playerSoldier.leftLeg) playerSoldier.leftLeg.visible = false;
-      if (playerSoldier.rightLeg) playerSoldier.rightLeg.visible = false;
-      if (playerSoldier.leftJoint) playerSoldier.leftJoint.visible = false;
-      if (playerSoldier.rightJoint) playerSoldier.rightJoint.visible = false;
-      if (playerSoldier.neck) playerSoldier.neck.visible = false;
-      myPlayerGroup.add(inst.root);
-      playerSoldier.glbInstance = inst;
+      if (soldier.body) soldier.body.visible = false;
+      if (soldier.head) soldier.head.visible = false;
+      if (soldier.leftArm) soldier.leftArm.visible = false;
+      if (soldier.rightArm) soldier.rightArm.visible = false;
+      if (soldier.leftLeg) soldier.leftLeg.visible = false;
+      if (soldier.rightLeg) soldier.rightLeg.visible = false;
+      if (soldier.leftJoint) soldier.leftJoint.visible = false;
+      if (soldier.rightJoint) soldier.rightJoint.visible = false;
+      if (soldier.neck) soldier.neck.visible = false;
+      soldier.group.add(inst.root);
+      if (soldier.weaponContainer) {
+        inst.attachWeapon(soldier.weaponContainer);
+      }
+      soldier.glbInstance = inst;
       return true;
-    };
+    }
+    window.BATTLE_ARENA_LOAD_SOLDIER_MODEL = (url) => applyGLBToSoldier(playerSoldier, url);
     window.BATTLE_ARENA_LOAD_SOLDIER_MODEL();
     const actionBtn = document.getElementById('action-btn');
     const noticeBox = document.getElementById('notice-box');
@@ -4231,6 +4248,7 @@
     const activeSmokeClouds = [];
     for(let i=1; i<50; i++) { 
       const soldier = createSoldierModel(0x4a5a4a, 0xffd0b0);
+      applyGLBToSoldier(soldier);
       const group = soldier.group;
       const eParachute = parachute.clone(); eParachute.visible = false; 
       eParachute.position.set(0, 5.5, 0); // 10.0에서 5.5로 줄임

@@ -90,16 +90,49 @@ export function instantiateSoldierGLB(asset) {
     actions.idle = mixer.clipAction(asset.animations[0]);
   }
 
+  // Locate right-hand bone for weapon attachment (supports Mixamo / standard rigs)
+  let rightHandBone = null;
+  clone.traverse((obj) => {
+    if (!rightHandBone && obj.isBone) {
+      const bn = obj.name.toLowerCase();
+      if (bn.includes('righthand') || bn.includes('hand_r') || bn.includes('r_hand')) {
+        rightHandBone = obj;
+      }
+    }
+  });
+
   let activeAction = null;
+  let activeName = null;
   function play(name, fade = 0.2) {
     const next = actions[name] || actions.idle;
     if (!next || next === activeAction) return;
     if (activeAction) activeAction.fadeOut(fade);
     next.reset().fadeIn(fade).play();
     activeAction = next;
+    activeName = name;
+  }
+
+  function updateMotion(speed, dt) {
+    if (speed >= 4.5 && actions.run) {
+      play('run', 0.18);
+    } else if (speed >= 0.08 && actions.walk) {
+      play('walk', 0.18);
+    } else if (actions.idle) {
+      play('idle', 0.22);
+    }
+    mixer.update(dt);
+  }
+
+  function attachWeapon(weaponContainer) {
+    if (!rightHandBone || !weaponContainer) return false;
+    rightHandBone.add(weaponContainer);
+    // Align weapon forward relative to Mixamo RightHand bone local space
+    weaponContainer.position.set(0.02, 0.08, 0.02);
+    weaponContainer.rotation.set(-Math.PI / 2, 0, 0);
+    return true;
   }
 
   if (actions.idle) play('idle', 0);
 
-  return { root: clone, mixer, actions, play };
+  return { root: clone, mixer, actions, play, updateMotion, rightHandBone, attachWeapon, get activeName() { return activeName; } };
 }
