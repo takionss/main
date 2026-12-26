@@ -1337,18 +1337,22 @@
       const styleSeed = spot.seed;
       if (styleSeed < 0.4) {
         // 주거용 주택
+        const bPbr = getSharedPBR();
         const rColor = new THREE.Color().setHSL(Math.random() * 0.1 + 0.05, 0.2, 0.4 + Math.random()*0.2);
-        bMat = new THREE.MeshStandardMaterial({ color: rColor, roughness: 0.8 });
+        bMat = new THREE.MeshStandardMaterial({ color: rColor, map: bPbr.concrete.map, bumpMap: bPbr.concrete.bumpMap, bumpScale: 0.08, roughnessMap: bPbr.concrete.roughnessMap, roughness: 0.88, metalness: 0.05 });
       } else if (styleSeed < 0.7) {
         // 산업용 금속 창고
-        bMat = new THREE.MeshStandardMaterial({ color: 0x4f5d65, metalness: 0.8, roughness: 0.3 });
+        const bPbr = getSharedPBR();
+        bMat = new THREE.MeshStandardMaterial({ color: 0x55646c, bumpMap: bPbr.gunmetal.bumpMap, bumpScale: 0.06, roughnessMap: bPbr.gunmetal.roughnessMap, metalness: 0.78, roughness: 0.36 });
       } else {
         // 군사용 붉은 벽돌 막사
-        bMat = new THREE.MeshStandardMaterial({ color: 0x8b3a2b, roughness: 0.9 });
+        const bPbr = getSharedPBR();
+        bMat = new THREE.MeshStandardMaterial({ color: 0x9b4435, map: bPbr.concrete.map, bumpMap: bPbr.concrete.bumpMap, bumpScale: 0.10, roughnessMap: bPbr.concrete.roughnessMap, roughness: 0.92, metalness: 0.03 });
       }
-      const floorMat = new THREE.MeshStandardMaterial({ color: 0x5a4a3a, roughness: 0.9 }); // 목재 바닥 느낌
-      const roofMat = new THREE.MeshStandardMaterial({ color: 0x3d3025, roughness: 0.8 });
-      const colMat = new THREE.MeshStandardMaterial({ color: 0x444444, roughness: 0.7 });
+      const bPbrCommon = getSharedPBR();
+      const floorMat = new THREE.MeshStandardMaterial({ color: 0x8a7560, map: bPbrCommon.wood.map, bumpMap: bPbrCommon.wood.bumpMap, bumpScale: 0.05, roughness: 0.86, metalness: 0.02 }); // 목재 바닥 PBR
+      const roofMat = new THREE.MeshStandardMaterial({ color: 0x4b4239, map: bPbrCommon.concrete.map, bumpMap: bPbrCommon.concrete.bumpMap, bumpScale: 0.08, roughness: 0.84, metalness: 0.05 });
+      const colMat = new THREE.MeshStandardMaterial({ color: 0x525552, map: bPbrCommon.concrete.map, bumpMap: bPbrCommon.concrete.bumpMap, bumpScale: 0.06, roughness: 0.78, metalness: 0.08 });
       // 1) 바닥 및 천장(지붕) 생성
       const floor = new THREE.Mesh(new THREE.BoxGeometry(w, 0.2, d), floorMat);
       floor.position.y = 0.1;
@@ -1359,7 +1363,7 @@
       roof.castShadow = true;
       buildingGroup.add(roof);
       // 천장용 대들보/구조용 보강 보 (Ceiling Beams) 추가 (목재 디테일)
-      const beamMat = new THREE.MeshStandardMaterial({ color: 0x3a2818, roughness: 0.9 });
+      const beamMat = new THREE.MeshStandardMaterial({ color: 0x5c4128, map: bPbrCommon.wood.map, bumpMap: bPbrCommon.wood.bumpMap, bumpScale: 0.06, roughness: 0.88 });
       // 메인 대들보 (X축 방향)
       const beamX = new THREE.Mesh(new THREE.BoxGeometry(w - 0.2, 0.22, 0.22), beamMat);
       beamX.position.set(0, bH - 0.11, 0);
@@ -1904,7 +1908,7 @@
       body.add(chest);
 
       // 입체적인 전술 방탄 조끼 (Tactical Plate Carrier Vest - 앞뒤 볼륨 & 몰리 웨빙)
-      const vestMat = new THREE.MeshStandardMaterial({ color: 0x242823, roughness: 0.8, metalness: 0.15 });
+      const vestMat = new THREE.MeshStandardMaterial({ color: 0x2a2f28, bumpMap: camoTex.bumpMap, bumpScale: 0.022, roughnessMap: camoTex.roughnessMap, roughness: 0.88, metalness: 0.14 });
       const vestFront = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.27, 0.08), vestMat);
       vestFront.position.set(0, 0.18, -0.13);
       vestFront.castShadow = true;
@@ -2368,14 +2372,20 @@
       };
     }
     function updateSoldierJoints(soldier) {
+      const t = performance.now() * 0.0022;
+      const breath = Math.sin(t + (soldier.group ? soldier.group.id : 0) * 1.37);
+      if (soldier.body) {
+        soldier.body.scale.y = 1.0 + breath * 0.014;
+        soldier.body.scale.x = 1.0 - breath * 0.006;
+      }
       if (soldier.leftJoint && soldier.leftArm) {
-        soldier.leftJoint.position.set(soldier.leftArm.position.x + 0.07, soldier.leftArm.position.y, soldier.leftArm.position.z);
+        soldier.leftJoint.position.set(soldier.leftArm.position.x + 0.07, soldier.leftArm.position.y + breath * 0.004, soldier.leftArm.position.z);
       }
       if (soldier.rightJoint && soldier.rightArm) {
-        soldier.rightJoint.position.set(soldier.rightArm.position.x - 0.07, soldier.rightArm.position.y, soldier.rightArm.position.z);
+        soldier.rightJoint.position.set(soldier.rightArm.position.x - 0.07, soldier.rightArm.position.y + breath * 0.004, soldier.rightArm.position.z);
       }
       if (soldier.neck && soldier.body) {
-        soldier.neck.position.y = soldier.body.position.y + 0.40;
+        soldier.neck.position.y = soldier.body.position.y + 0.40 + breath * 0.005;
       }
     }
     function createWeaponMesh(weapon, scope) {
