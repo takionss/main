@@ -185,90 +185,151 @@
   ],
   "en": [
     {
-      "name": "Web service",
+      "name": "Loading...",
       "items": [
         {
-          "name": "Image background removal",
+          "name": "Loading...",
           "url": "web/background-removal/index.html",
           "icon": "images/generative-image.png",
-          "desc": "AI-based image background removal and cutout"
+          "desc": "Loading..."
         },
         {
-          "name": "GIF converter",
+          "name": "Loading...",
           "url": "web/image-to-gif/index.html",
           "icon": "images/gif-file.png",
-          "desc": "Creating animated GIFs by combining images"
+          "desc": "Loading..."
         },
         {
-          "name": "Audio converter",
+          "name": "Loading...",
           "url": "web/audio-converter/index.html",
           "icon": "images/volume-adjustment.png",
-          "desc": "Music and Audio File Format Interconverter"
+          "desc": "Loading..."
         },
         {
-          "name": "Image quality improvement",
+          "name": "Loading...",
           "url": "web/image-upscaler/index.html",
           "icon": "images/scale.png",
-          "desc": "High-definition upscaling blurry photos to make them sharp"
+          "desc": "Loading..."
         },
         {
-          "name": "Image AI Eraser",
+          "name": "Loading...",
           "url": "web/object-eraser/index.html",
           "icon": "images/eraser.png",
-          "desc": "AI removes unwanted objects and text from photos"
+          "desc": "Loading..."
         },
         {
-          "name": "Image conversion filter",
+          "name": "Loading...",
           "url": "web/anime-filter/index.html",
           "icon": "images/comic-book.png",
-          "desc": "Convert photos to cartoon/webtoon animation style"
+          "desc": "Loading..."
         },
         {
-          "name": "Image AI Analysis",
+          "name": "Loading...",
           "url": "web/image-tagging/index.html",
           "icon": "images/image.png",
-          "desc": "AI Image Analysis, Object Recognition, and Tag Recommendation Phrase Generation"
+          "desc": "Loading..."
         },
         {
-          "name": "Color meter",
+          "name": "Loading...",
           "url": "web/color-picker/index.html",
           "icon": "images/color.png",
-          "desc": "Extract accurate color codes from the screen using the eyedropper tool"
-        }
-      ]
-    },
-    {
-      "name": "game",
-      "items": [
+          "desc": "Loading..."
+        },
         {
-          "name": "Battle Arena",
+          "name": "Loading...",
           "url": "game/battle_arena/index.html",
           "icon": "images/battle.png",
-          "desc": "50-Player Survival Battle Arena Action Game"
+          "desc": "Loading..."
         },
         {
-          "name": "Stella Vanguard",
+          "name": "Loading...",
           "url": "game/stella_vanguard/index.html",
           "icon": "images/digital.png",
-          "desc": "Side-scrolling spaceship flight shooting action game"
+          "desc": "Loading..."
         },
         {
-          "name": "Tarot",
+          "name": "Loading...",
           "url": "web/lotto_tarot/index.html",
           "icon": "images/lottery.png",
-          "desc": "Today's Tarot Fortune Reading and AI Counseling"
+          "desc": "Loading..."
         },
         {
-          "name": "Minesweeper",
+          "name": "Loading...",
           "url": "web/minesweeper/index.html",
           "icon": "images/bomb.png",
-          "desc": "Classic Minesweeper Play Directly in Your Web Browser"
+          "desc": "Loading..."
         },
         {
-          "name": "Typing practice",
+          "name": "Loading...",
           "url": "web/typing-practice/index.html",
           "icon": "images/typing.png",
-          "desc": "Korean/English Typewriter for Typing Practice"
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://ai.smileslife.co.kr/",
+          "icon": "images/icon_ai.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://business.smileslife.co.kr/",
+          "icon": "images/icon_business.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://crypto.smileslife.co.kr/",
+          "icon": "images/icon_crypto.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://curiosity.smileslife.co.kr/",
+          "icon": "images/icon_curiosity.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://finance.smileslife.co.kr/",
+          "icon": "images/icon_finance.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://fire.smileslife.co.kr/",
+          "icon": "images/icon_fire.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://passive.smileslife.co.kr/",
+          "icon": "images/icon_passive.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://python.smileslife.co.kr/",
+          "icon": "images/icon_python.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://risk.smileslife.co.kr/",
+          "icon": "images/icon_risk.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://seo.smileslife.co.kr/",
+          "icon": "images/icon_seo.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://stock.smileslife.co.kr/",
+          "icon": "images/icon_stock.png",
+          "desc": "Loading..."
         }
       ]
     },
@@ -276,177 +337,167 @@
       "name": "Etc",
       "items": [
         {
-          "name": "Contact Us",
+          "name": "Loading...",
           "url": "https://forms.gle/iGqkmrB7YYptoUgQA",
           "icon": "images/board.png",
-          "desc": "Submit an inquiry regarding partnerships, errors, etc."
+          "desc": "Loading..."
         },
         {
-          "name": "Notepad",
+          "name": "Loading...",
           "url": "web/notepad/index.html",
           "icon": "images/notepad.png",
-          "desc": "A simple web notepad that automatically saves your writing"
-        }
-      ]
-    },
-    {
-      "name": "Knowledge & Trends",
-      "items": [
-        {
-          "name": "AI Trend Portal",
-          "url": "https://ai.smileslife.co.kr/",
-          "icon": "images/icon_ai.png",
-          "desc": "Latest AI Technology Trends and Artificial Intelligence Trend Information"
-        },
-        {
-          "name": "Business Insights",
-          "url": "https://business.smileslife.co.kr/",
-          "icon": "images/icon_business.png",
-          "desc": "Successful Business Strategy and Startup Marketing Guide"
-        },
-        {
-          "name": "Crypto Guide",
-          "url": "https://crypto.smileslife.co.kr/",
-          "icon": "images/icon_crypto.png",
-          "desc": "Virtual Asset Market Analysis and Blockchain Trends"
-        },
-        {
-          "name": "Curiosity Heaven Portal",
-          "url": "https://curiosity.smileslife.co.kr/",
-          "icon": "images/icon_curiosity.png",
-          "desc": "Exploring the world's interesting knowledge, mysteries, and curiosity"
-        },
-        {
-          "name": "Smart Financial Information",
-          "url": "https://finance.smileslife.co.kr/",
-          "icon": "images/icon_finance.png",
-          "desc": "Rational asset management and efficient financial information portal"
-        },
-        {
-          "name": "FIRE community asset planning",
-          "url": "https://fire.smileslife.co.kr/",
-          "icon": "images/icon_fire.png",
-          "desc": "Asset Planning Tips for the FIRE Community Preparing for Financial Freedom"
-        },
-        {
-          "name": "Automation Passive Income",
-          "url": "https://passive.smileslife.co.kr/",
-          "icon": "images/icon_passive.png",
-          "desc": "Automated Revenue Planning and Building a Passive Income Pipeline"
-        },
-        {
-          "name": "Python automation coding",
-          "url": "https://python.smileslife.co.kr/",
-          "icon": "images/icon_python.png",
-          "desc": "Learning Python Programming Basics and Automated Coding"
-        },
-        {
-          "name": "Risk Management Information",
-          "url": "https://risk.smileslife.co.kr/",
-          "icon": "images/icon_risk.png",
-          "desc": "Asset Risk Management and Safe Financial Risk Factor Analysis"
-        },
-        {
-          "name": "SEO Optimization Guide",
-          "url": "https://seo.smileslife.co.kr/",
-          "icon": "images/icon_seo.png",
-          "desc": "Search Engine Optimization Know-how and Tips for Top Website Rankings"
-        },
-        {
-          "name": "Stock Investment Insights",
-          "url": "https://stock.smileslife.co.kr/",
-          "icon": "images/icon_stock.png",
-          "desc": "Analysis of Domestic and International Stock Market Conditions and Stock Investment Strategies"
+          "desc": "Loading..."
         }
       ]
     }
   ],
   "es": [
     {
-      "name": "Servicio web",
+      "name": "Loading...",
       "items": [
         {
-          "name": "eliminación del fondo de la imagen",
+          "name": "Loading...",
           "url": "web/background-removal/index.html",
           "icon": "images/generative-image.png",
-          "desc": "Eliminación y recorte de fondo de imágenes mediante inteligencia artificial."
+          "desc": "Loading..."
         },
         {
-          "name": "convertidor de GIF",
+          "name": "Loading...",
           "url": "web/image-to-gif/index.html",
           "icon": "images/gif-file.png",
-          "desc": "Creación de GIF animados mediante la combinación de imágenes."
+          "desc": "Loading..."
         },
         {
-          "name": "convertidor de audio",
+          "name": "Loading...",
           "url": "web/audio-converter/index.html",
           "icon": "images/volume-adjustment.png",
-          "desc": "Convertidor de formatos de archivos de música y audio"
+          "desc": "Loading..."
         },
         {
-          "name": "mejora de la calidad de la imagen",
+          "name": "Loading...",
           "url": "web/image-upscaler/index.html",
           "icon": "images/scale.png",
-          "desc": "Mejora de la resolución de fotos borrosas a alta definición para convertirlas en imágenes nítidas."
+          "desc": "Loading..."
         },
         {
-          "name": "Borrador de imágenes con IA",
+          "name": "Loading...",
           "url": "web/object-eraser/index.html",
           "icon": "images/eraser.png",
-          "desc": "La IA elimina objetos y texto no deseados de las fotos."
+          "desc": "Loading..."
         },
         {
-          "name": "Filtro de conversión de imagen",
+          "name": "Loading...",
           "url": "web/anime-filter/index.html",
           "icon": "images/comic-book.png",
-          "desc": "Convierte fotos a estilo de animación de dibujos animados/webtoon."
+          "desc": "Loading..."
         },
         {
-          "name": "Análisis de imágenes mediante IA",
+          "name": "Loading...",
           "url": "web/image-tagging/index.html",
           "icon": "images/image.png",
-          "desc": "Análisis de imágenes mediante IA, reconocimiento de objetos y generación de frases para la recomendación de etiquetas."
+          "desc": "Loading..."
         },
         {
-          "name": "Medidor de color",
+          "name": "Loading...",
           "url": "web/color-picker/index.html",
           "icon": "images/color.png",
-          "desc": "Extraiga códigos de color precisos de la pantalla utilizando la herramienta cuentagotas."
-        }
-      ]
-    },
-    {
-      "name": "juego",
-      "items": [
+          "desc": "Loading..."
+        },
         {
-          "name": "Arena de batalla",
+          "name": "Loading...",
           "url": "game/battle_arena/index.html",
           "icon": "images/battle.png",
-          "desc": "Juego de acción y batalla de supervivencia para 50 jugadores"
+          "desc": "Loading..."
         },
         {
-          "name": "Stella Vanguard",
+          "name": "Loading...",
           "url": "game/stella_vanguard/index.html",
           "icon": "images/digital.png",
-          "desc": "Juego de acción y disparos de naves espaciales con desplazamiento lateral"
+          "desc": "Loading..."
         },
         {
-          "name": "Tarot",
+          "name": "Loading...",
           "url": "web/lotto_tarot/index.html",
           "icon": "images/lottery.png",
-          "desc": "Lectura de tarot y asesoramiento con IA para hoy"
+          "desc": "Loading..."
         },
         {
-          "name": "Dragaminas",
+          "name": "Loading...",
           "url": "web/minesweeper/index.html",
           "icon": "images/bomb.png",
-          "desc": "Juega al clásico Buscaminas directamente en tu navegador web."
+          "desc": "Loading..."
         },
         {
-          "name": "Práctica de mecanografía",
+          "name": "Loading...",
           "url": "web/typing-practice/index.html",
           "icon": "images/typing.png",
-          "desc": "Máquina de escribir coreana/inglesa para practicar mecanografía"
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://ai.smileslife.co.kr/",
+          "icon": "images/icon_ai.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://business.smileslife.co.kr/",
+          "icon": "images/icon_business.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://crypto.smileslife.co.kr/",
+          "icon": "images/icon_crypto.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://curiosity.smileslife.co.kr/",
+          "icon": "images/icon_curiosity.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://finance.smileslife.co.kr/",
+          "icon": "images/icon_finance.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://fire.smileslife.co.kr/",
+          "icon": "images/icon_fire.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://passive.smileslife.co.kr/",
+          "icon": "images/icon_passive.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://python.smileslife.co.kr/",
+          "icon": "images/icon_python.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://risk.smileslife.co.kr/",
+          "icon": "images/icon_risk.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://seo.smileslife.co.kr/",
+          "icon": "images/icon_seo.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://stock.smileslife.co.kr/",
+          "icon": "images/icon_stock.png",
+          "desc": "Loading..."
         }
       ]
     },
@@ -454,177 +505,167 @@
       "name": "Etc",
       "items": [
         {
-          "name": "Contáctanos",
+          "name": "Loading...",
           "url": "https://forms.gle/iGqkmrB7YYptoUgQA",
           "icon": "images/board.png",
-          "desc": "Envíe una consulta sobre colaboraciones, errores, etc."
+          "desc": "Loading..."
         },
         {
-          "name": "Bloc",
+          "name": "Loading...",
           "url": "web/notepad/index.html",
           "icon": "images/notepad.png",
-          "desc": "Un sencillo bloc de notas web que guarda automáticamente lo que escribes."
-        }
-      ]
-    },
-    {
-      "name": "Conocimiento y tendencias",
-      "items": [
-        {
-          "name": "Portal de tendencias de IA",
-          "url": "https://ai.smileslife.co.kr/",
-          "icon": "images/icon_ai.png",
-          "desc": "Últimas tendencias en tecnología de IA e información sobre tendencias en inteligencia artificial."
-        },
-        {
-          "name": "Perspectivas empresariales",
-          "url": "https://business.smileslife.co.kr/",
-          "icon": "images/icon_business.png",
-          "desc": "Guía de estrategia empresarial exitosa y marketing para startups"
-        },
-        {
-          "name": "Guía de criptomonedas",
-          "url": "https://crypto.smileslife.co.kr/",
-          "icon": "images/icon_crypto.png",
-          "desc": "Análisis del mercado de activos virtuales y tendencias de blockchain"
-        },
-        {
-          "name": "Portal del Cielo de la Curiosidad",
-          "url": "https://curiosity.smileslife.co.kr/",
-          "icon": "images/icon_curiosity.png",
-          "desc": "Explorando el conocimiento interesante, los misterios y la curiosidad del mundo."
-        },
-        {
-          "name": "Información financiera inteligente",
-          "url": "https://finance.smileslife.co.kr/",
-          "icon": "images/icon_finance.png",
-          "desc": "Gestión racional de activos y portal de información financiera eficiente"
-        },
-        {
-          "name": "Planificación de activos comunitarios FIRE",
-          "url": "https://fire.smileslife.co.kr/",
-          "icon": "images/icon_fire.png",
-          "desc": "Consejos de planificación patrimonial para la comunidad FIRE: Preparándose para la libertad financiera."
-        },
-        {
-          "name": "Ingresos pasivos por automatización",
-          "url": "https://passive.smileslife.co.kr/",
-          "icon": "images/icon_passive.png",
-          "desc": "Planificación automatizada de ingresos y creación de un flujo de ingresos pasivos."
-        },
-        {
-          "name": "codificación de automatización en Python",
-          "url": "https://python.smileslife.co.kr/",
-          "icon": "images/icon_python.png",
-          "desc": "Aprender los fundamentos de la programación en Python y la codificación automatizada."
-        },
-        {
-          "name": "Información sobre gestión de riesgos",
-          "url": "https://risk.smileslife.co.kr/",
-          "icon": "images/icon_risk.png",
-          "desc": "Gestión del riesgo de activos y análisis de factores de riesgo financiero seguro"
-        },
-        {
-          "name": "Guía de optimización SEO",
-          "url": "https://seo.smileslife.co.kr/",
-          "icon": "images/icon_seo.png",
-          "desc": "Conocimientos y consejos sobre optimización para motores de búsqueda (SEO) para lograr los primeros puestos en los rankings de sitios web."
-        },
-        {
-          "name": "Perspectivas sobre la inversión en bolsa",
-          "url": "https://stock.smileslife.co.kr/",
-          "icon": "images/icon_stock.png",
-          "desc": "Análisis de las condiciones del mercado bursátil nacional e internacional y de las estrategias de inversión en acciones."
+          "desc": "Loading..."
         }
       ]
     }
   ],
   "ja": [
     {
-      "name": "Webサービス",
+      "name": "Loading...",
       "items": [
         {
-          "name": "画像の背景を削除",
+          "name": "Loading...",
           "url": "web/background-removal/index.html",
           "icon": "images/generative-image.png",
-          "desc": "AIベースの画像の背景を削除して拾う"
+          "desc": "Loading..."
         },
         {
-          "name": "GIFコンバーター",
+          "name": "Loading...",
           "url": "web/image-to-gif/index.html",
           "icon": "images/gif-file.png",
-          "desc": "画像を合わせて動かすGIFウムチャル制作"
+          "desc": "Loading..."
         },
         {
-          "name": "オーディオコンバータ",
+          "name": "Loading...",
           "url": "web/audio-converter/index.html",
           "icon": "images/volume-adjustment.png",
-          "desc": "音楽とオーディオファイル形式のインターコンバータ"
+          "desc": "Loading..."
         },
         {
-          "name": "画像画質の改善",
+          "name": "Loading...",
           "url": "web/image-upscaler/index.html",
           "icon": "images/scale.png",
-          "desc": "ぼやけた写真を鮮明に高精細アップスケール"
+          "desc": "Loading..."
         },
         {
-          "name": "イメージAI消しゴム",
+          "name": "Loading...",
           "url": "web/object-eraser/index.html",
           "icon": "images/eraser.png",
-          "desc": "AI写真の中で不要なものやテキストを削除する"
+          "desc": "Loading..."
         },
         {
-          "name": "画像変換フィルタ",
+          "name": "Loading...",
           "url": "web/anime-filter/index.html",
           "icon": "images/comic-book.png",
-          "desc": "写真を漫画/ウェブトゥーンアニメスタイルに変換"
+          "desc": "Loading..."
         },
         {
-          "name": "イメージAI分析",
+          "name": "Loading...",
           "url": "web/image-tagging/index.html",
           "icon": "images/image.png",
-          "desc": "AI画像解析物体認識とタグ推薦フレーズの生成"
+          "desc": "Loading..."
         },
         {
-          "name": "カラーメーター",
+          "name": "Loading...",
           "url": "web/color-picker/index.html",
           "icon": "images/color.png",
-          "desc": "画面上の正確なカラーコードスポイトの抽出"
-        }
-      ]
-    },
-    {
-      "name": "ゲーム",
-      "items": [
+          "desc": "Loading..."
+        },
         {
-          "name": "バトルアリーナ",
+          "name": "Loading...",
           "url": "game/battle_arena/index.html",
           "icon": "images/battle.png",
-          "desc": "50人サバイバルバトルアリーナアクションゲーム"
+          "desc": "Loading..."
         },
         {
-          "name": "ステラ・ヴァンガード",
+          "name": "Loading...",
           "url": "game/stella_vanguard/index.html",
           "icon": "images/digital.png",
-          "desc": "鐘スクロール宇宙船飛行シューティングアクションゲーム"
+          "desc": "Loading..."
         },
         {
-          "name": "タロト",
+          "name": "Loading...",
           "url": "web/lotto_tarot/index.html",
           "icon": "images/lottery.png",
-          "desc": "今日の太郎占いリーディングと人工知能の悩み相談"
+          "desc": "Loading..."
         },
         {
-          "name": "地雷を探す",
+          "name": "Loading...",
           "url": "web/minesweeper/index.html",
           "icon": "images/bomb.png",
-          "desc": "Webブラウザですぐに楽しむクラシック地雷を探す"
+          "desc": "Loading..."
         },
         {
-          "name": "打者練習",
+          "name": "Loading...",
           "url": "web/typing-practice/index.html",
           "icon": "images/typing.png",
-          "desc": "タイピング練習のためのハングル/英語タイプライター"
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://ai.smileslife.co.kr/",
+          "icon": "images/icon_ai.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://business.smileslife.co.kr/",
+          "icon": "images/icon_business.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://crypto.smileslife.co.kr/",
+          "icon": "images/icon_crypto.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://curiosity.smileslife.co.kr/",
+          "icon": "images/icon_curiosity.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://finance.smileslife.co.kr/",
+          "icon": "images/icon_finance.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://fire.smileslife.co.kr/",
+          "icon": "images/icon_fire.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://passive.smileslife.co.kr/",
+          "icon": "images/icon_passive.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://python.smileslife.co.kr/",
+          "icon": "images/icon_python.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://risk.smileslife.co.kr/",
+          "icon": "images/icon_risk.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://seo.smileslife.co.kr/",
+          "icon": "images/icon_seo.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://stock.smileslife.co.kr/",
+          "icon": "images/icon_stock.png",
+          "desc": "Loading..."
         }
       ]
     },
@@ -632,177 +673,167 @@
       "name": "その他",
       "items": [
         {
-          "name": "お問い合わせ",
+          "name": "Loading...",
           "url": "https://forms.gle/iGqkmrB7YYptoUgQA",
           "icon": "images/board.png",
-          "desc": "アフィリエイト/エラーなどお問い合わせ登録"
+          "desc": "Loading..."
         },
         {
-          "name": "メモ帳",
+          "name": "Loading...",
           "url": "web/notepad/index.html",
           "icon": "images/notepad.png",
-          "desc": "作成内容が自動的にアーカイブされる簡単なWebメモ帳"
-        }
-      ]
-    },
-    {
-      "name": "知識＆トレンド",
-      "items": [
-        {
-          "name": "AIトレンドポータル",
-          "url": "https://ai.smileslife.co.kr/",
-          "icon": "images/icon_ai.png",
-          "desc": "最新のAI技術動向と人工知能トレンド情報"
-        },
-        {
-          "name": "ビジネスインサイト",
-          "url": "https://business.smileslife.co.kr/",
-          "icon": "images/icon_business.png",
-          "desc": "成功したビジネス戦略と創業マーケティングガイド"
-        },
-        {
-          "name": "クリプトガイド",
-          "url": "https://crypto.smileslife.co.kr/",
-          "icon": "images/icon_crypto.png",
-          "desc": "仮想資産市場分析とブロックチェーントレンド動向"
-        },
-        {
-          "name": "好奇心天国ポータル",
-          "url": "https://curiosity.smileslife.co.kr/",
-          "icon": "images/icon_curiosity.png",
-          "desc": "世界の興味深い知識と謎の好奇心を探る"
-        },
-        {
-          "name": "スマート金融情報",
-          "url": "https://finance.smileslife.co.kr/",
-          "icon": "images/icon_finance.png",
-          "desc": "合理的な資産管理と効率的な金融情報ポータル"
-        },
-        {
-          "name": "ファイア族資産設計",
-          "url": "https://fire.smileslife.co.kr/",
-          "icon": "images/icon_fire.png",
-          "desc": "経済的自由を準備するファイア族資産設計のヒント"
-        },
-        {
-          "name": "オートメーションパッシブインカム",
-          "url": "https://passive.smileslife.co.kr/",
-          "icon": "images/icon_passive.png",
-          "desc": "自動化収益計画とパッシブインカムパイプラインの構築"
-        },
-        {
-          "name": "Pythonオートメーションコーディング",
-          "url": "https://python.smileslife.co.kr/",
-          "icon": "images/icon_python.png",
-          "desc": "Pythonプログラミングの基礎コアと自動化コーディング学習"
-        },
-        {
-          "name": "リスク管理情報",
-          "url": "https://risk.smileslife.co.kr/",
-          "icon": "images/icon_risk.png",
-          "desc": "資産リスク管理と安全な金融リスク要因の分析"
-        },
-        {
-          "name": "SEO最適化ガイド",
-          "url": "https://seo.smileslife.co.kr/",
-          "icon": "images/icon_seo.png",
-          "desc": "検索エンジン最適化ノウハウとウェブサイトのトップインプレッションのヒント"
-        },
-        {
-          "name": "株式投資インサイト",
-          "url": "https://stock.smileslife.co.kr/",
-          "icon": "images/icon_stock.png",
-          "desc": "国内外の株式市場市場分析と株式投資戦略"
+          "desc": "Loading..."
         }
       ]
     }
   ],
   "zh-TW": [
     {
-      "name": "網路服務",
+      "name": "Loading...",
       "items": [
         {
-          "name": "圖片背景移除",
+          "name": "Loading...",
           "url": "web/background-removal/index.html",
           "icon": "images/generative-image.png",
-          "desc": "基於人工智慧的圖像背景去除和摳圖"
+          "desc": "Loading..."
         },
         {
-          "name": "GIF轉換器",
+          "name": "Loading...",
           "url": "web/image-to-gif/index.html",
           "icon": "images/gif-file.png",
-          "desc": "透過組合圖像創建動畫 GIF"
+          "desc": "Loading..."
         },
         {
-          "name": "音訊轉換器",
+          "name": "Loading...",
           "url": "web/audio-converter/index.html",
           "icon": "images/volume-adjustment.png",
-          "desc": "音樂和音訊檔案格式轉換器"
+          "desc": "Loading..."
         },
         {
-          "name": "影像品質提升",
+          "name": "Loading...",
           "url": "web/image-upscaler/index.html",
           "icon": "images/scale.png",
-          "desc": "高清放大模糊照片，使其清晰。"
+          "desc": "Loading..."
         },
         {
-          "name": "影像AI橡皮擦",
+          "name": "Loading...",
           "url": "web/object-eraser/index.html",
           "icon": "images/eraser.png",
-          "desc": "AI技術可從照片中移除不需要的物體和文字"
+          "desc": "Loading..."
         },
         {
-          "name": "影像轉換濾鏡",
+          "name": "Loading...",
           "url": "web/anime-filter/index.html",
           "icon": "images/comic-book.png",
-          "desc": "將照片轉換為卡通/網路漫畫動畫風格"
+          "desc": "Loading..."
         },
         {
-          "name": "影像人工智慧分析",
+          "name": "Loading...",
           "url": "web/image-tagging/index.html",
           "icon": "images/image.png",
-          "desc": "AI影像分析、物件辨識、標籤推薦和短語生成"
+          "desc": "Loading..."
         },
         {
-          "name": "色度計",
+          "name": "Loading...",
           "url": "web/color-picker/index.html",
           "icon": "images/color.png",
-          "desc": "使用吸管工具從螢幕中提取準確的顏色代碼"
-        }
-      ]
-    },
-    {
-      "name": "遊戲",
-      "items": [
+          "desc": "Loading..."
+        },
         {
-          "name": "戰鬥競技場",
+          "name": "Loading...",
           "url": "game/battle_arena/index.html",
           "icon": "images/battle.png",
-          "desc": "50人生存戰鬥競技場動作遊戲"
+          "desc": "Loading..."
         },
         {
-          "name": "星之先鋒",
+          "name": "Loading...",
           "url": "game/stella_vanguard/index.html",
           "icon": "images/digital.png",
-          "desc": "橫版捲軸太空船飛行射擊動作遊戲"
+          "desc": "Loading..."
         },
         {
-          "name": "塔羅牌",
+          "name": "Loading...",
           "url": "web/lotto_tarot/index.html",
           "icon": "images/lottery.png",
-          "desc": "今日塔羅牌運勢解讀與人工智慧諮詢"
+          "desc": "Loading..."
         },
         {
-          "name": "掃雷",
+          "name": "Loading...",
           "url": "web/minesweeper/index.html",
           "icon": "images/bomb.png",
-          "desc": "直接在網頁瀏覽器中暢玩經典掃雷遊戲"
+          "desc": "Loading..."
         },
         {
-          "name": "打字練習",
+          "name": "Loading...",
           "url": "web/typing-practice/index.html",
           "icon": "images/typing.png",
-          "desc": "韓英雙語打字機，用於打字練習"
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://ai.smileslife.co.kr/",
+          "icon": "images/icon_ai.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://business.smileslife.co.kr/",
+          "icon": "images/icon_business.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://crypto.smileslife.co.kr/",
+          "icon": "images/icon_crypto.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://curiosity.smileslife.co.kr/",
+          "icon": "images/icon_curiosity.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://finance.smileslife.co.kr/",
+          "icon": "images/icon_finance.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://fire.smileslife.co.kr/",
+          "icon": "images/icon_fire.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://passive.smileslife.co.kr/",
+          "icon": "images/icon_passive.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://python.smileslife.co.kr/",
+          "icon": "images/icon_python.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://risk.smileslife.co.kr/",
+          "icon": "images/icon_risk.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://seo.smileslife.co.kr/",
+          "icon": "images/icon_seo.png",
+          "desc": "Loading..."
+        },
+        {
+          "name": "Loading...",
+          "url": "https://stock.smileslife.co.kr/",
+          "icon": "images/icon_stock.png",
+          "desc": "Loading..."
         }
       ]
     },
@@ -810,87 +841,16 @@
       "name": "其他",
       "items": [
         {
-          "name": "聯絡我們",
+          "name": "Loading...",
           "url": "https://forms.gle/iGqkmrB7YYptoUgQA",
           "icon": "images/board.png",
-          "desc": "提交有關合作關係、錯誤等方面的查詢。"
+          "desc": "Loading..."
         },
         {
-          "name": "記事本",
+          "name": "Loading...",
           "url": "web/notepad/index.html",
           "icon": "images/notepad.png",
-          "desc": "一個簡單的網頁記事本，可以自動儲存你的文字。"
-        }
-      ]
-    },
-    {
-      "name": "知識與趨勢",
-      "items": [
-        {
-          "name": "人工智慧趨勢門戶",
-          "url": "https://ai.smileslife.co.kr/",
-          "icon": "images/icon_ai.png",
-          "desc": "最新人工智慧技術趨勢和人工智慧趨勢訊息"
-        },
-        {
-          "name": "商業洞察",
-          "url": "https://business.smileslife.co.kr/",
-          "icon": "images/icon_business.png",
-          "desc": "成功商業策略與創業行銷指南"
-        },
-        {
-          "name": "加密指南",
-          "url": "https://crypto.smileslife.co.kr/",
-          "icon": "images/icon_crypto.png",
-          "desc": "虛擬資產市場分析及區塊鏈趨勢"
-        },
-        {
-          "name": "好奇天堂之門",
-          "url": "https://curiosity.smileslife.co.kr/",
-          "icon": "images/icon_curiosity.png",
-          "desc": "探索世界各地有趣的知識、謎團和奇聞異事"
-        },
-        {
-          "name": "智慧金融資訊",
-          "url": "https://finance.smileslife.co.kr/",
-          "icon": "images/icon_finance.png",
-          "desc": "合理的資產管理和高效的財務資訊門戶"
-        },
-        {
-          "name": "消防社區資產規劃",
-          "url": "https://fire.smileslife.co.kr/",
-          "icon": "images/icon_fire.png",
-          "desc": "為FIRE社群提供的資產規劃技巧，幫助您實現財務自由"
-        },
-        {
-          "name": "自動化被動收入",
-          "url": "https://passive.smileslife.co.kr/",
-          "icon": "images/icon_passive.png",
-          "desc": "自動化收入規劃與建立被動收入管道"
-        },
-        {
-          "name": "Python自動化編碼",
-          "url": "https://python.smileslife.co.kr/",
-          "icon": "images/icon_python.png",
-          "desc": "學習Python程式設計基礎與自動化編碼"
-        },
-        {
-          "name": "風險管理訊息",
-          "url": "https://risk.smileslife.co.kr/",
-          "icon": "images/icon_risk.png",
-          "desc": "資產風險管理與安全金融風險因素分析"
-        },
-        {
-          "name": "SEO優化指南",
-          "url": "https://seo.smileslife.co.kr/",
-          "icon": "images/icon_seo.png",
-          "desc": "搜尋引擎優化技巧與秘訣，幫助您提升網站排名"
-        },
-        {
-          "name": "股票投資洞察",
-          "url": "https://stock.smileslife.co.kr/",
-          "icon": "images/icon_stock.png",
-          "desc": "國內外股市狀況及股票投資策略分析"
+          "desc": "Loading..."
         }
       ]
     }
