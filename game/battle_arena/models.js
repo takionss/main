@@ -128,10 +128,12 @@ export function instantiateSoldierGLB(asset, options = {}) {
     actions.idle = mixer.clipAction(asset.animations[0]);
   }
 
-  // Locate hand and upper arm bones for weapon attachment & skydiving steering
+  // Locate hand, arm, head, and spine bones for gear attachment & skydiving steering
   let rightHandBone = null;
   let leftArmBone = null;
   let rightArmBone = null;
+  let headBone = null;
+  let spineBone = null;
   clone.traverse((obj) => {
     if (!obj.isBone) return;
     const bn = obj.name.toLowerCase();
@@ -141,6 +143,10 @@ export function instantiateSoldierGLB(asset, options = {}) {
       leftArmBone = obj;
     } else if (!rightArmBone && (bn.includes('rightarm') || bn.includes('upperarm_r') || bn.includes('r_upperarm'))) {
       rightArmBone = obj;
+    } else if (!headBone && bn.includes('head') && !bn.includes('top') && !bn.includes('end')) {
+      headBone = obj;
+    } else if (!spineBone && (bn.includes('spine2') || bn.includes('spine1') || bn.includes('chest') || bn === 'spine')) {
+      spineBone = obj;
     }
   });
 

@@ -2552,6 +2552,10 @@
       if (!weaponContainer || weaponContainer.children.length === 0) return;
       const weaponMesh = weaponContainer.children[0];
       if (!weaponMesh) return;
+      // Visible recoil kickback animation
+      const origZ = weaponMesh.position.z;
+      weaponMesh.position.z = origZ - 0.08;
+      setTimeout(() => { weaponMesh.position.z = origZ; }, 65);
       const weaponName = (weaponMesh.userData && weaponMesh.userData.weaponName) || '권총';
       let flashZ = 0.46;
       let flashY = 0.015;
@@ -2979,6 +2983,12 @@
       if (soldier.weaponContainer) {
         inst.attachWeapon(soldier.weaponContainer);
       }
+      if (soldier.helmetGroup && inst.attachHelmet) {
+        inst.attachHelmet(soldier.helmetGroup);
+      }
+      if (soldier.backpackGroup && inst.attachBackpack) {
+        inst.attachBackpack(soldier.backpackGroup);
+      }
       soldier.glbInstance = inst;
       return true;
     }
@@ -3066,8 +3076,8 @@
             glb.rightArmBone.rotation.set(-0.2 + pullR, -0.25, 1.25 - pullR * 0.7);
           }
         } else {
-          // Belly-down horizontal freefall skydiving pose
-          glb.root.rotation.set(Math.PI * 0.48 + fwd * 0.14 + flutter, 0, -rgt * 0.35);
+          // myPlayerGroup.rotation.x is already -Math.PI * 0.45 (belly-down freefall), so don't cancel it out!
+          glb.root.rotation.set(fwd * 0.14 + flutter, 0, -rgt * 0.35);
           // Spread arms out wide and tilt them with steering input
           if (glb.leftArmBone) {
             glb.leftArmBone.rotation.set(0.35 + fwd * 0.25 - flutter, 0.15, -0.85 + rgt * 0.35);
