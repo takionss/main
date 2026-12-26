@@ -173,3 +173,70 @@ export function instantiateSoldierGLB(asset, options = {}) {
 
   return { root: wrapper, mixer, actions, play, updateMotion, rightHandBone, attachWeapon, get activeName() { return activeName; } };
 }
+
+// Per-weapon and throwable/ammo GLB configuration
+// Files placed under ./assets/models/weapons/ are automatically loaded and normalized.
+export const WEAPON_GLB_MAP = {
+  '권총':     { url: './assets/models/weapons/pistol.glb',        targetLength: 0.28 },
+  '샷건':     { url: './assets/models/weapons/shotgun.glb',       targetLength: 0.88 },
+  '돌격소총': { url: './assets/models/weapons/rifle.glb',         targetLength: 0.84 },
+  '저격총':   { url: './assets/models/weapons/sniper.glb',        targetLength: 1.08 },
+  'grenade':  { url: './assets/models/weapons/grenade.glb',       targetLength: 0.14 },
+  'smoke':    { url: './assets/models/weapons/smoke_grenade.glb', targetLength: 0.16 },
+  'ammo':     { url: './assets/models/weapons/ammo.glb',          targetLength: 0.24 },
+};
+
+const weaponAssetCache = new Map();
+const weaponLoadPromises = new Map();
+
+export function loadWeaponGLB(weaponKey) {
+  const cfg = WEAPON_GLB_MAP[weaponKey];
+  if (!cfg) return Promise.resolve(null);
+  if (weaponAssetCache.has(weaponKey)) return Promise.resolve(weaponAssetCache.get(weaponKey));
+  if (weaponLoadPromises.has(weaponKey)) return weaponLoadPromises.get(weaponKey);
+
+  const p = new Promise((resolve) => {
+    loader.load(
+      cfg.url,
+      (gltf) => {
+        const root = gltf.scene;
+        root.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+            if (child.material && child.material.isMeshStandardMaterial) {
+              child.material.envMapIntensity = 1.1;
+            }
+          }
+        });
+        const box = new THREE.Box3().setFromObject(root);
+        const size = new THREE.Vector3();
+        box.getSize(size);
+        const maxDim = Math.max(size.x, size.y, size.z);
+        if (maxDim > 0.001 && isFinite(maxDim)) {
+          const s = cfg.targetLength / maxDim;
+          root.scale.setScalar(s);
+        }
+        weaponAssetCache.set(weaponKey, root);
+        resolve(root);
+      },
+      undefined,
+      () => {
+        weaponLoadPromises.delete(weaponKey);
+        resolve(null);
+      }
+    );
+  });
+
+  weaponLoadPromises.set(weaponKey, p);
+  return p;
+}
+
+export async function instantiateWeaponGLB(weaponKey) {
+  const base = await loadWeaponGLB(weaponKey);
+  if (!base) return null;
+  const clone = base.clone(true);
+  clone.userData = { weaponName: weaponKey, isGLB: true };
+  return clone;
+}
+

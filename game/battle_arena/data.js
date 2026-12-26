@@ -2524,6 +2524,19 @@
         weaponMesh.userData = { weaponName: weapon.name };
         soldierParts.weaponContainer.add(weaponMesh);
       }
+      // Automatically upgrade to per-weapon .glb if available (pistol/shotgun/rifle/sniper)
+      if (weapon && weapon.name) {
+        const expectedName = weapon.name;
+        soldierParts.weaponContainer.userData.expectedWeapon = expectedName;
+        instantiateWeaponGLB(expectedName).then((glbMesh) => {
+          if (!glbMesh) return;
+          if (soldierParts.weaponContainer.userData.expectedWeapon !== expectedName) return;
+          while (soldierParts.weaponContainer.children.length > 0) {
+            soldierParts.weaponContainer.remove(soldierParts.weaponContainer.children[0]);
+          }
+          soldierParts.weaponContainer.add(glbMesh);
+        });
+      }
     }
     // Global muzzle flash resources to prevent GPU memory leaks
     const muzzleFlashConeGeo = new THREE.ConeGeometry(0.15, 0.4, 6);
