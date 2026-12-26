@@ -2389,6 +2389,9 @@
           soldier._lastGlbX = px;
           soldier._lastGlbZ = pz;
         }
+        if (soldier.glbInstance.root) {
+          soldier.glbInstance.root.rotation.set(0, 0, 0);
+        }
         soldier.glbInstance.updateMotion(speed, dt);
         return;
       }
@@ -3038,6 +3041,21 @@
       showNotice("구급상자를 사용하는 중... (움직이면 취소됩니다)");
     }
     function updateSkydivePose(soldier, fwd, rgt, isParachuting) {
+      if (soldier.glbInstance && soldier.glbInstance.root) {
+        const now = performance.now();
+        const dt = soldier._lastGlbTime ? Math.min(0.05, (now - soldier._lastGlbTime) / 1000) : 0.016;
+        soldier._lastGlbTime = now;
+        const flutter = Math.sin(clock.getElapsedTime() * 14.0) * 0.04;
+        if (isParachuting) {
+          soldier.glbInstance.root.rotation.set(fwd * 0.18 + flutter * 0.5, 0, -rgt * 0.22);
+          soldier.glbInstance.play('idle', 0.2);
+        } else {
+          soldier.glbInstance.root.rotation.set(Math.PI * 0.42 + fwd * 0.15 + flutter, 0, -rgt * 0.35);
+          soldier.glbInstance.play('walk', 0.2);
+        }
+        soldier.glbInstance.mixer.update(dt);
+        return;
+      }
       let lArmX, lArmY, lArmZ;
       let rArmX, rArmY, rArmZ;
       if (isParachuting) {
