@@ -1,6 +1,6 @@
     import * as THREE from 'three';
     import { createOutdoorIBL, getSharedPBR, getCamoPBR } from './textures.js';
-    import { loadSoldierGLB, instantiateSoldierGLB } from './models.js';
+    import { loadSoldierGLB, instantiateSoldierGLB, instantiateWeaponGLB } from './models.js';
     let isChambering = false;
     let matchDifficulty = 'Normal';
     let diffIntervalMult = 1.0;
