@@ -172,10 +172,23 @@ export function instantiateSoldierGLB(asset, options = {}) {
     mixer.update(dt);
   }
 
+  function _compensateBoneScale(bone, child, desiredWorldScale = 1.0) {
+    bone.updateMatrixWorld(true);
+    const ws = new THREE.Vector3();
+    bone.getWorldScale(ws);
+    const avg = (Math.abs(ws.x) + Math.abs(ws.y) + Math.abs(ws.z)) / 3;
+    if (avg > 0.0001 && isFinite(avg)) {
+      child.scale.setScalar(desiredWorldScale / avg);
+    } else {
+      child.scale.setScalar(desiredWorldScale);
+    }
+  }
+
   function attachWeapon(weaponContainer) {
     if (!rightHandBone || !weaponContainer) return false;
     rightHandBone.add(weaponContainer);
-    weaponContainer.position.set(0.02, 0.08, 0.02);
+    _compensateBoneScale(rightHandBone, weaponContainer, 1.0);
+    weaponContainer.position.set(0, 8, 2);
     weaponContainer.rotation.set(-Math.PI / 2, 0, 0);
     return true;
   }

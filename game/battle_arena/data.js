@@ -5065,12 +5065,12 @@
       const startDirection = new THREE.Vector3(1, 0, 1).normalize();
       camera.position.copy(planeGroup.position).sub(startDirection.clone().multiplyScalar(50)).add(new THREE.Vector3(0, 15, 0));
       camera.lookAt(planeGroup.position);
+      document.getElementById('player-hp-ui').style.display = 'block';
       if (isTouchDevice) { 
         document.getElementById('mobile-ui').style.display = 'block'; 
         document.getElementById('crosshair').style.display = 'block'; 
       } else { 
         document.getElementById('crosshair').style.display = 'block'; 
-        document.getElementById('player-hp-ui').style.display = 'block'; 
         try { document.body.requestPointerLock(); } catch(err) {} 
       }
       document.getElementById('top-left-ui').style.display = 'flex';
@@ -6101,14 +6101,19 @@
             // 조준경 조준 시 시야 확보 (플레이어 모델 비표시)
             myPlayerGroup.visible = false;
           } else {
-            // 지향사격(견착)이거나 줌 1인칭 모드: 총기를 드러냄
-            myPlayerGroup.visible = true;
-            playerSoldier.headGroup.visible = false;
-            playerSoldier.body.visible = false;
-            if (playerSoldier.backpackGroup) playerSoldier.backpackGroup.visible = false;
-            myPlayerGroup.position.copy(playerPos);
-            myPlayerGroup.position.y += getSlopeLift(playerPos.x, playerPos.z);
-            myPlayerGroup.rotation.y = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ').y;
+            // 지향사격(견착)이거나 줌 1인칭 모드: GLB 캐릭터가 카메라를 가리지 않도록 숨김
+            if (playerSoldier.glbInstance && playerSoldier.glbInstance.root) {
+              playerSoldier.glbInstance.root.visible = false;
+              myPlayerGroup.visible = false;
+            } else {
+              myPlayerGroup.visible = true;
+              playerSoldier.headGroup.visible = false;
+              playerSoldier.body.visible = false;
+              if (playerSoldier.backpackGroup) playerSoldier.backpackGroup.visible = false;
+              myPlayerGroup.position.copy(playerPos);
+              myPlayerGroup.position.y += getSlopeLift(playerPos.x, playerPos.z);
+              myPlayerGroup.rotation.y = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ').y;
+            }
           }
         }
         updateSoldierJoints(playerSoldier);
