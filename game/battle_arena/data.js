@@ -2394,6 +2394,35 @@
           soldier.glbInstance.root.rotation.set(0, 0, 0);
         }
         soldier.glbInstance.updateMotion(speed, dt);
+        // Two-handed tactical stance & shooting recoil overlay on upper arm bones
+        const glb = soldier.glbInstance;
+        const equippedName = (soldier.weaponContainer && soldier.weaponContainer.userData && soldier.weaponContainer.userData.expectedWeapon) || '';
+        const hasGun = equippedName && equippedName !== '맨주먹' && equippedName !== '주먹';
+        const isTwoHanded = hasGun && equippedName !== '권총';
+        if (glb._shootRecoil && glb._shootRecoil > 0) {
+          glb._shootRecoil = Math.max(0, glb._shootRecoil - dt * 7.5);
+        } else {
+          glb._shootRecoil = 0;
+        }
+        const kick = glb._shootRecoil;
+        if (hasGun && glb.rightArmBone) {
+          if (isTwoHanded) {
+            // Right arm shouldered forward holding grip, left arm supporting handguard
+            glb.rightArmBone.rotation.set(-0.65 - kick * 0.28, -0.18, 0.28 + kick * 0.08);
+            if (glb.leftArmBone) {
+              glb.leftArmBone.rotation.set(-0.78 - kick * 0.20, 0.55, -0.45 - kick * 0.06);
+            }
+          } else {
+            // Pistol: right arm extended forward with crisp kick
+            glb.rightArmBone.rotation.set(-0.85 - kick * 0.35, -0.08, 0.12);
+            if (glb.leftArmBone) {
+              glb.leftArmBone.rotation.set(-0.72 - kick * 0.18, 0.42, -0.35);
+            }
+          }
+          if (glb.root && kick > 0) {
+            glb.root.rotation.x = -kick * 0.06;
+          }
+        }
         return;
       }
       const t = performance.now() * 0.0022;
@@ -2556,6 +2585,17 @@
       const origZ = weaponMesh.position.z;
       weaponMesh.position.z = origZ - 0.08;
       setTimeout(() => { weaponMesh.position.z = origZ; }, 65);
+      // Trigger GLB arm/body shooting recoil animation
+      if (typeof playerSoldier !== 'undefined' && playerSoldier.weaponContainer === weaponContainer && playerSoldier.glbInstance) {
+        playerSoldier.glbInstance._shootRecoil = 1.0;
+      } else if (typeof enemies !== 'undefined') {
+        for (let i = 0; i < enemies.length; i++) {
+          if (enemies[i].soldier && enemies[i].soldier.weaponContainer === weaponContainer && enemies[i].soldier.glbInstance) {
+            enemies[i].soldier.glbInstance._shootRecoil = 1.0;
+            break;
+          }
+        }
+      }
       const weaponName = (weaponMesh.userData && weaponMesh.userData.weaponName) || '권총';
       let flashZ = 0.46;
       let flashY = 0.015;
