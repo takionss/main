@@ -5416,6 +5416,7 @@
         return slope > 0.15 ? (slope - 0.15) * 0.38 : 0;
       }; 
       if (gameState === 'LOBBY') {
+        updateSoldierJoints(playerSoldier);
         const lobbyY = getElevation(0, 0, 0);
         playerPos.set(0, lobbyY, 0);
         myPlayerGroup.position.copy(playerPos);
@@ -5630,7 +5631,7 @@
         updateSoldierJoints(playerSoldier); // 어깨 관절 구체(joints)도 몸통에 확실히 밀착시킴
         if (gameState === 'DEFEAT') {
           delta *= 0.2; // 5배 느리게
-          defeatTimer -= (clock.getDelta() || 0.016); // 실제 시간 기준으로 타이머 차감
+          defeatTimer -= Math.max(0.016, delta); // 이미 계산된 프레임 delta 사용 (clock.getDelta() 중복 호출 방지)
         }
         const progress = Math.min(1.0, (3.0 - Math.max(0, defeatTimer)) / 3.0);
         // 캐릭터 쓰러지는 애니메이션 (극적 공중제비/스핀 및 높이 보정)

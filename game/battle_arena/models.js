@@ -193,9 +193,27 @@ export function instantiateSoldierGLB(asset, options = {}) {
     return true;
   }
 
+  function attachHelmet(helmetGroup) {
+    if (!headBone || !helmetGroup) return false;
+    headBone.add(helmetGroup);
+    _compensateBoneScale(headBone, helmetGroup, 1.0);
+    helmetGroup.position.set(0, 12, 1);
+    helmetGroup.rotation.set(0.08, 0, 0);
+    return true;
+  }
+
+  function attachBackpack(backpackGroup) {
+    if (!spineBone || !backpackGroup) return false;
+    spineBone.add(backpackGroup);
+    _compensateBoneScale(spineBone, backpackGroup, 1.0);
+    backpackGroup.position.set(0, 8, -18);
+    backpackGroup.rotation.set(0, 0, 0);
+    return true;
+  }
+
   if (actions.idle) play('idle', 0);
 
-  return { root: wrapper, mixer, actions, play, updateMotion, rightHandBone, leftArmBone, rightArmBone, attachWeapon, get activeName() { return activeName; } };
+  return { root: wrapper, mixer, actions, play, updateMotion, rightHandBone, leftArmBone, rightArmBone, headBone, spineBone, attachWeapon, attachHelmet, attachBackpack, get activeName() { return activeName; } };
 }
 
 // Per-weapon and throwable/ammo GLB configuration
