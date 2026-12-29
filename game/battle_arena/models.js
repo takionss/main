@@ -196,8 +196,8 @@ export function instantiateSoldierGLB(asset, options = {}) {
   function attachHelmet(helmetGroup) {
     if (!headBone || !helmetGroup) return false;
     headBone.add(helmetGroup);
-    _compensateBoneScale(headBone, helmetGroup, 1.0);
-    helmetGroup.position.set(0, 12, 1);
+    _compensateBoneScale(headBone, helmetGroup, 0.48);
+    helmetGroup.position.set(0, 8, 0.5);
     helmetGroup.rotation.set(0.08, 0, 0);
     return true;
   }

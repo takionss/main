@@ -47,7 +47,7 @@
       left: 0;
     }
     canvas { display: block; position: absolute; top:0; left:0; z-index: 1; }
-    #ui-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; font-family: 'Malgun Gothic', sans-serif; color: white; z-index: 10; }
+    #ui-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; height: 100dvh; box-sizing: border-box; pointer-events: none; font-family: 'Malgun Gothic', sans-serif; color: white; z-index: 10; }
     #crosshair { position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; border: 2px solid rgba(0, 255, 200, 0.8); border-radius: 50%; transform: translate(-50%, -50%); display: none; }
     /* 스코프 정조준(ADS) 연출 오버레이 */
     #scope-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; display: none; z-index: 100; background: rgba(5, 7, 12, 0.4); justify-content: center; align-items: center; }
@@ -299,8 +299,7 @@
         padding: 6px !important;
       }
       #player-hp-ui {
-        width: 220px !important;
-        bottom: max(52px, env(safe-area-inset-bottom, 52px)) !important;
+        width: min(240px, 55vw) !important;
       }
       #player-hp-text {
         font-size: 13px !important;
