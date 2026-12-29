@@ -204,12 +204,12 @@
       transform: scale(1.05);
       box-shadow: 0 8px 25px rgba(76, 175, 80, 0.6);
     }
-    #mobile-ui { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+    #mobile-ui { display: none; position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
     #joystick-touch-zone { position: absolute; top: 0; left: 0; width: 50%; height: 100%; pointer-events: auto; }
     #touch-look-zone { position: absolute; top: 0; right: 0; width: 50%; height: 100%; pointer-events: auto; }
-    #btn-attack { position: absolute; bottom: 50px; right: 50px; width: 85px; height: 85px; background: rgba(255,255,255,0.15); border: 3px solid rgba(255,255,255,0.7); border-radius: 50%; color: white; font-size: 16px; font-weight: bold; pointer-events: auto; display: flex; justify-content: center; align-items: center; }
-    #btn-aim { position: absolute; bottom: 150px; right: 60px; width: 65px; height: 65px; background: rgba(0,255,100,0.2); border: 2px solid rgba(255,255,255,0.5); border-radius: 50%; color: white; font-size: 14px; font-weight: bold; pointer-events: auto; display: flex; justify-content: center; align-items: center; }
-    #btn-tpp { position: absolute; bottom: 150px; left: 40px; width: 70px; height: 45px; background: rgba(255,255,255,0.2); border: 2px solid white; border-radius: 10px; color: white; font-size: 14px; font-weight: bold; pointer-events: auto; display: flex; justify-content: center; align-items: center; }
+    #btn-attack { position: absolute; bottom: max(12%, 56px); right: 50px; width: 85px; height: 85px; background: rgba(255,255,255,0.15); border: 3px solid rgba(255,255,255,0.7); border-radius: 50%; color: white; font-size: 16px; font-weight: bold; pointer-events: auto; display: flex; justify-content: center; align-items: center; }
+    #btn-aim { position: absolute; bottom: max(32%, 155px); right: 60px; width: 65px; height: 65px; background: rgba(0,255,100,0.2); border: 2px solid rgba(255,255,255,0.5); border-radius: 50%; color: white; font-size: 14px; font-weight: bold; pointer-events: auto; display: flex; justify-content: center; align-items: center; }
+    #btn-tpp { position: absolute; bottom: max(32%, 155px); left: 40px; width: 70px; height: 45px; background: rgba(255,255,255,0.2); border: 2px solid white; border-radius: 10px; color: white; font-size: 14px; font-weight: bold; pointer-events: auto; display: flex; justify-content: center; align-items: center; }
     #joystick-container { position: absolute; width: 110px; height: 110px; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.5); border-radius: 50%; display: none; pointer-events: none; z-index: 6; transform: translate(-50%, -50%); }
     #joystick-stick { position: absolute; top: 50%; left: 50%; width: 45px; height: 45px; background: rgba(255,255,255,0.8); border-radius: 50%; transform: translate(-50%, -50%); }
     #damage-indicator { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; display: none; z-index: 9; }
@@ -766,10 +766,10 @@
     <div id="btn-reload">장전</div>
     <div id="btn-inventory">🎒 가방</div>
     <!-- 모바일 전용 자세 및 힐링 버튼 추가 -->
-    <div id="btn-crouch" style="position: absolute; bottom: 50px; right: 240px; width: 65px; height: 65px; background: rgba(255,255,255,0.2); border: 2px solid white; border-radius: 50%; color: white; font-size: 14px; font-weight: bold; pointer-events: auto; display: flex; justify-content: center; align-items: center;">C</div>
-    <div id="btn-prone" style="position: absolute; bottom: 50px; right: 320px; width: 65px; height: 65px; background: rgba(255,255,255,0.2); border: 2px solid white; border-radius: 50%; color: white; font-size: 14px; font-weight: bold; pointer-events: auto; display: flex; justify-content: center; align-items: center;">Z</div>
-    <div id="btn-heal" style="position: absolute; bottom: 150px; right: 150px; width: 65px; height: 65px; background: rgba(76,175,80,0.4); border: 2px solid #4caf50; border-radius: 50%; color: white; font-size: 14px; font-weight: bold; pointer-events: auto; display: none; justify-content: center; align-items: center;">💊</div>
-    <div id="btn-jump" style="position: absolute; bottom: 150px; right: 240px; width: 65px; height: 65px; background: rgba(255,255,255,0.2); border: 2px solid white; border-radius: 50%; color: white; font-size: 14px; font-weight: bold; pointer-events: auto; display: flex; justify-content: center; align-items: center;">점프</div>
+    <div id="btn-crouch" style="position: absolute; bottom: max(12%, 56px); right: 240px; width: 65px; height: 65px; background: rgba(255,255,255,0.2); border: 2px solid white; border-radius: 50%; color: white; font-size: 14px; font-weight: bold; pointer-events: auto; display: flex; justify-content: center; align-items: center;">C</div>
+    <div id="btn-prone" style="position: absolute; bottom: max(12%, 56px); right: 320px; width: 65px; height: 65px; background: rgba(255,255,255,0.2); border: 2px solid white; border-radius: 50%; color: white; font-size: 14px; font-weight: bold; pointer-events: auto; display: flex; justify-content: center; align-items: center;">Z</div>
+    <div id="btn-heal" style="position: absolute; bottom: max(32%, 155px); right: 150px; width: 65px; height: 65px; background: rgba(76,175,80,0.4); border: 2px solid #4caf50; border-radius: 50%; color: white; font-size: 14px; font-weight: bold; pointer-events: auto; display: none; justify-content: center; align-items: center;">💊</div>
+    <div id="btn-jump" style="position: absolute; bottom: max(32%, 155px); right: 240px; width: 65px; height: 65px; background: rgba(255,255,255,0.2); border: 2px solid white; border-radius: 50%; color: white; font-size: 14px; font-weight: bold; pointer-events: auto; display: flex; justify-content: center; align-items: center;">점프</div>
     <div id="btn-interact"></div>
   </div>
   <div id="victory-box" style="position: absolute; top: 35%; left: 50%; transform: translate(-50%, -50%); background: rgba(10, 15, 30, 0.93); border: 3px solid #ffeb3b; border-radius: 15px; padding: 30px; color: white; text-align: center; font-family: sans-serif; display: none; z-index: 100000; pointer-events: auto; box-shadow: 0 0 25px rgba(255, 235, 59, 0.5); width: 340px;">
