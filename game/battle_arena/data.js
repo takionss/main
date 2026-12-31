@@ -2406,21 +2406,15 @@
         }
         const kick = glb._shootRecoil;
         if (hasGun && glb.rightArmBone) {
-          if (isTwoHanded) {
-            // Right arm shouldered forward holding grip, left arm supporting handguard
-            glb.rightArmBone.rotation.set(-0.65 - kick * 0.28, -0.18, 0.28 + kick * 0.08);
-            if (glb.leftArmBone) {
-              glb.leftArmBone.rotation.set(-0.78 - kick * 0.20, 0.55, -0.45 - kick * 0.06);
-            }
-          } else {
-            // Pistol: right arm extended forward with crisp kick
-            glb.rightArmBone.rotation.set(-0.85 - kick * 0.35, -0.08, 0.12);
-            if (glb.leftArmBone) {
-              glb.leftArmBone.rotation.set(-0.72 - kick * 0.18, 0.42, -0.35);
-            }
+          // Two-handed tactical grip for all firearms (including pistol)
+          // Applied after mixer.update() so Idle/Walk/Run do not overwrite arm pose
+          const aimPitch = -0.82 - kick * 0.26;
+          glb.rightArmBone.rotation.set(aimPitch, -0.28, 0.32 + kick * 0.08);
+          if (glb.leftArmBone) {
+            glb.leftArmBone.rotation.set(aimPitch - 0.06, 0.72, -0.58 - kick * 0.06);
           }
           if (glb.root && kick > 0) {
-            glb.root.rotation.x = -kick * 0.06;
+            glb.root.rotation.x = -kick * 0.055;
           }
         }
         return;
@@ -6120,7 +6114,7 @@
             playerSoldier.glbInstance.root.visible = true;
             if (playerSoldier.headGroup) playerSoldier.headGroup.visible = false;
             if (playerSoldier.body) playerSoldier.body.visible = false;
-            if (playerSoldier.backpackGroup) playerSoldier.backpackGroup.visible = false;
+            if (playerSoldier.backpackGroup) playerSoldier.backpackGroup.visible = Boolean(playerInventory.bag);
           } else {
             playerSoldier.headGroup.visible = true;
             playerSoldier.body.visible = true;

@@ -196,17 +196,17 @@ export function instantiateSoldierGLB(asset, options = {}) {
   function attachHelmet(helmetGroup) {
     if (!headBone || !helmetGroup) return false;
     headBone.add(helmetGroup);
-    _compensateBoneScale(headBone, helmetGroup, 0.48);
-    helmetGroup.position.set(0, 8, 0.5);
-    helmetGroup.rotation.set(0.08, 0, 0);
+    _compensateBoneScale(headBone, helmetGroup, 0.58);
+    helmetGroup.position.set(0, 12.5, 0.5);
+    helmetGroup.rotation.set(0.06, 0, 0);
     return true;
   }
 
   function attachBackpack(backpackGroup) {
     if (!spineBone || !backpackGroup) return false;
     spineBone.add(backpackGroup);
-    _compensateBoneScale(spineBone, backpackGroup, 1.0);
-    backpackGroup.position.set(0, 8, -18);
+    _compensateBoneScale(spineBone, backpackGroup, 0.85);
+    backpackGroup.position.set(0, 10, -16);
     backpackGroup.rotation.set(0, 0, 0);
     return true;
   }
