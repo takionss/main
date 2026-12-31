@@ -194,8 +194,9 @@ export function instantiateSoldierGLB(asset, options = {}) {
     if (!rightHandBone || !weaponContainer) return false;
     rightHandBone.add(weaponContainer);
     _compensateBoneScale(rightHandBone, weaponContainer, 1.0);
-    weaponContainer.position.set(0, 8, 2);
-    weaponContainer.rotation.set(-Math.PI / 2, 0, 0);
+    // Shift forward along hand and flip 180 deg so magazine points down & scope points up
+    weaponContainer.position.set(0, 10, -2);
+    weaponContainer.rotation.set(Math.PI / 2, Math.PI, 0);
     return true;
   }
 
