@@ -2406,18 +2406,17 @@
         }
         const kick = glb._shootRecoil;
         if (hasGun && glb.rightArmBone) {
-          // Real two-handed combat grip using BOTH upper arms and BOTH forearms (elbows)
+          // Mixamo Soldier.glb mirrors left/right arm local axes across the chest
           // Applied after mixer.update() so Idle/Walk/Run do not overwrite arm pose
-          const aimPitch = -0.68 - kick * 0.24;
-          glb.rightArmBone.rotation.set(aimPitch, -0.22, 0.36 + kick * 0.06);
+          glb.rightArmBone.rotation.set(0.75 + kick * 0.20, 0.25, -0.35 - kick * 0.06);
           if (glb.rightForeArmBone) {
-            glb.rightForeArmBone.rotation.set(-0.35 - kick * 0.14, 0.25, 0.55);
+            glb.rightForeArmBone.rotation.set(0.55 + kick * 0.14, -0.15, -0.65);
           }
           if (glb.leftArmBone) {
-            glb.leftArmBone.rotation.set(aimPitch - 0.12, 0.88, -0.48 - kick * 0.05);
+            glb.leftArmBone.rotation.set(-0.52 - kick * 0.16, 0.75, -0.78 - kick * 0.05);
           }
           if (glb.leftForeArmBone) {
-            glb.leftForeArmBone.rotation.set(-0.42 - kick * 0.10, -0.35, -0.95);
+            glb.leftForeArmBone.rotation.set(-0.25 - kick * 0.10, -0.55, -1.25);
           }
           if (glb.root && kick > 0) {
             glb.root.rotation.x = -kick * 0.055;
