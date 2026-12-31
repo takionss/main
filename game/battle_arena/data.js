@@ -2406,12 +2406,18 @@
         }
         const kick = glb._shootRecoil;
         if (hasGun && glb.rightArmBone) {
-          // Two-handed tactical grip for all firearms (including pistol)
+          // Real two-handed combat grip using BOTH upper arms and BOTH forearms (elbows)
           // Applied after mixer.update() so Idle/Walk/Run do not overwrite arm pose
-          const aimPitch = -0.82 - kick * 0.26;
-          glb.rightArmBone.rotation.set(aimPitch, -0.28, 0.32 + kick * 0.08);
+          const aimPitch = -0.68 - kick * 0.24;
+          glb.rightArmBone.rotation.set(aimPitch, -0.22, 0.36 + kick * 0.06);
+          if (glb.rightForeArmBone) {
+            glb.rightForeArmBone.rotation.set(-0.35 - kick * 0.14, 0.25, 0.55);
+          }
           if (glb.leftArmBone) {
-            glb.leftArmBone.rotation.set(aimPitch - 0.06, 0.72, -0.58 - kick * 0.06);
+            glb.leftArmBone.rotation.set(aimPitch - 0.12, 0.88, -0.48 - kick * 0.05);
+          }
+          if (glb.leftForeArmBone) {
+            glb.leftForeArmBone.rotation.set(-0.42 - kick * 0.10, -0.35, -0.95);
           }
           if (glb.root && kick > 0) {
             glb.root.rotation.x = -kick * 0.055;
