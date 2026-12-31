@@ -2408,15 +2408,32 @@
         if (hasGun && glb.rightArmBone) {
           // Mixamo Soldier.glb mirrors left/right arm local axes across the chest
           // Applied after mixer.update() so Idle/Walk/Run do not overwrite arm pose
-          glb.rightArmBone.rotation.set(0.75 + kick * 0.20, 0.25, -0.35 - kick * 0.06);
-          if (glb.rightForeArmBone) {
-            glb.rightForeArmBone.rotation.set(0.55 + kick * 0.14, -0.15, -0.65);
-          }
-          if (glb.leftArmBone) {
-            glb.leftArmBone.rotation.set(-0.52 - kick * 0.16, 0.75, -0.78 - kick * 0.05);
-          }
-          if (glb.leftForeArmBone) {
-            glb.leftForeArmBone.rotation.set(-0.25 - kick * 0.10, -0.55, -1.25);
+          if (isTwoHanded) {
+            // Long guns (rifle/shotgun/sniper):
+            // Right arm tucked back with bent elbow (trigger hand),
+            // Left arm extended slightly forward & angled inward toward center (support hand)
+            glb.rightArmBone.rotation.set(0.45 + kick * 0.22, -0.35, -0.58 - kick * 0.06);
+            if (glb.rightForeArmBone) {
+              glb.rightForeArmBone.rotation.set(0.85 + kick * 0.16, 0.25, -0.95);
+            }
+            if (glb.leftArmBone) {
+              glb.leftArmBone.rotation.set(-0.68 - kick * 0.14, 0.65, -0.98 - kick * 0.05);
+            }
+            if (glb.leftForeArmBone) {
+              glb.leftForeArmBone.rotation.set(-0.15 - kick * 0.08, -0.65, -1.05);
+            }
+          } else {
+            // Pistol: both arms angled inward toward center so both hands meet together
+            glb.rightArmBone.rotation.set(0.68 + kick * 0.24, -0.42, -0.52 - kick * 0.06);
+            if (glb.rightForeArmBone) {
+              glb.rightForeArmBone.rotation.set(0.28 + kick * 0.12, 0.15, -0.42);
+            }
+            if (glb.leftArmBone) {
+              glb.leftArmBone.rotation.set(-0.68 - kick * 0.20, 0.85, -1.08 - kick * 0.05);
+            }
+            if (glb.leftForeArmBone) {
+              glb.leftForeArmBone.rotation.set(-0.22 - kick * 0.10, -0.48, -0.88);
+            }
           }
           if (glb.root && kick > 0) {
             glb.root.rotation.x = -kick * 0.055;
