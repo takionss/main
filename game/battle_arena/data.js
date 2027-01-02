@@ -2406,30 +2406,29 @@
         }
         const kick = glb._shootRecoil;
         if (hasGun && glb.rightArmBone) {
-          // Tuned visually against Soldier.glb screenshots:
-          // Right hand holds rifle grip at chest level, left arm lowered across chest to support fore-end
+          // Neutral front-of-chest combat stance (avoiding overhead/behind extremes)
           if (isTwoHanded) {
-            glb.rightArmBone.rotation.set(0.55 + kick * 0.18, -0.15, -0.78 - kick * 0.05);
+            glb.rightArmBone.rotation.set(0.22 + kick * 0.14, 0.05, -0.32 - kick * 0.05);
             if (glb.rightForeArmBone) {
-              glb.rightForeArmBone.rotation.set(0.65 + kick * 0.12, 0.15, -0.65);
+              glb.rightForeArmBone.rotation.set(0.28 + kick * 0.10, 0.10, -0.45);
             }
             if (glb.leftArmBone) {
-              glb.leftArmBone.rotation.set(0.58 + kick * 0.14, 0.25, 0.85 + kick * 0.05);
+              glb.leftArmBone.rotation.set(0.05 + kick * 0.10, 0.18, 0.35 + kick * 0.05);
             }
             if (glb.leftForeArmBone) {
-              glb.leftForeArmBone.rotation.set(0.35 + kick * 0.10, -0.25, 0.72);
+              glb.leftForeArmBone.rotation.set(0.18 + kick * 0.08, -0.18, 0.45);
             }
           } else {
-            // Pistol: both arms lowered to chest height and angled inward to meet at center
-            glb.rightArmBone.rotation.set(0.62 + kick * 0.20, -0.22, -0.62 - kick * 0.05);
+            // Pistol: both hands brought forward to chest center
+            glb.rightArmBone.rotation.set(0.25 + kick * 0.16, 0.08, -0.28 - kick * 0.05);
             if (glb.rightForeArmBone) {
-              glb.rightForeArmBone.rotation.set(0.35 + kick * 0.12, 0.10, -0.35);
+              glb.rightForeArmBone.rotation.set(0.18 + kick * 0.10, 0.08, -0.28);
             }
             if (glb.leftArmBone) {
-              glb.leftArmBone.rotation.set(0.62 + kick * 0.18, 0.28, 0.72 + kick * 0.05);
+              glb.leftArmBone.rotation.set(0.12 + kick * 0.12, 0.18, 0.32 + kick * 0.05);
             }
             if (glb.leftForeArmBone) {
-              glb.leftForeArmBone.rotation.set(0.30 + kick * 0.10, -0.18, 0.48);
+              glb.leftForeArmBone.rotation.set(0.15 + kick * 0.08, -0.12, 0.32);
             }
           }
           if (glb.root && kick > 0) {
